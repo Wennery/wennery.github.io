@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Grok Bot 官方玩法手册</title>
+<meta name="description" content="根据官方账号与 xAI / SpaceXSI 团队成员在 X 上公开分享的实践，整理成可本地浏览的分类手册。">
+<style>
+:root {
+  --bg: #f3eee4;
+  --bg-raised: #faf6ee;
+  --ink: #1c1914;
+  --muted: #5e564b;
+  --faint: #8a8173;
+  --rule: #d6cdb8;
+  --rule-strong: #b9ae96;
+  --accent: #7a2f24;
+  --accent-soft: #f0e0d6;
+  --forest: #2c4a3c;
+  --forest-soft: #dce6df;
+  --lead: #5c4a2e;
+  --lead-soft: #ebe3d2;
+  --quote: #efe8da;
+  --shadow: 0 1px 0 rgba(28,25,20,.04), 0 12px 32px -18px rgba(28,25,20,.18);
+  --sidebar: 15.5rem;
+  --measure: 42rem;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161410;
+    --bg-raised: #1e1b16;
+    --ink: #f0e8db;
+    --muted: #b3aa9b;
+    --faint: #8d8476;
+    --rule: #3a342a;
+    --rule-strong: #5a5244;
+    --accent: #d9a39a;
+    --accent-soft: #3a2420;
+    --forest: #a8c4b4;
+    --forest-soft: #1e2a24;
+    --lead: #d2c09a;
+    --lead-soft: #2a251c;
+    --quote: #231f19;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 16px 36px -16px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161410;
+  --bg-raised: #1e1b16;
+  --ink: #f0e8db;
+  --muted: #b3aa9b;
+  --faint: #8d8476;
+  --rule: #3a342a;
+  --rule-strong: #5a5244;
+  --accent: #d9a39a;
+  --accent-soft: #3a2420;
+  --forest: #a8c4b4;
+  --forest-soft: #1e2a24;
+  --lead: #d2c09a;
+  --lead-soft: #2a251c;
+  --quote: #231f19;
+  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 16px 36px -16px rgba(0,0,0,.55);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(122,47,36,.04), transparent 14rem),
+    repeating-linear-gradient(-12deg, transparent, transparent 11px, rgba(28,25,20,.015) 12px);
+  opacity: .9;
+}
+a { color: var(--accent); text-underline-offset: .15em; }
+a:hover { color: var(--ink); }
+.skip {
+  position: absolute;
+  left: .8rem; top: .8rem;
+  padding: .4rem .7rem;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-200%);
+  z-index: 20;
+}
+.skip:focus { transform: none; }
+.layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  gap: 0 2.5rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 1.4rem 4rem;
+}
+.sidenav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: 1.4rem 0 2rem;
+  overflow: auto;
+  border-right: 1px solid var(--rule);
+  padding-right: 1.2rem;
+}
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin: 0 0 .2rem;
+  letter-spacing: .01em;
+}
+.brand-kicker {
+  display: block;
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .35rem;
+  font-weight: 600;
+}
+.sidenav p.tiny {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.sidenav nav {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+.sidenav nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .86rem;
+  padding: .28rem .4rem;
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+}
+.sidenav nav a:hover,
+.sidenav nav a:focus {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+.theme-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: 1.3rem;
+}
+.theme-row button {
+  font: inherit;
+  font-size: .72rem;
+  padding: .2rem .5rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.theme-row button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+main { padding: 1.6rem 0 0; max-width: 52rem; }
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 650;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  margin: 0 0 .8rem;
+  letter-spacing: -.02em;
+}
+.hero-rule {
+  width: 5rem;
+  height: 3px;
+  background: var(--accent);
+  border: 0;
+  margin: 0 0 1.2rem;
+}
+.lede {
+  font-size: 1.08rem;
+  color: var(--ink);
+  max-width: 40rem;
+}
+.meta-line {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 1rem 0 0;
+}
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  padding: .8rem 0 .7rem;
+  margin: 1.4rem 0 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.controls label.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+#q {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-radius: 2px;
+}
+#q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .7rem;
+}
+.chip {
+  font: inherit;
+  font-size: .78rem;
+  padding: .22rem .65rem;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+#result-count {
+  display: block;
+  margin-top: .45rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.cat { margin: 0 0 2.8rem; }
+.cat-head h2 {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  margin: 0 0 .3rem;
+  letter-spacing: -.01em;
+}
+.cat-head p { margin: 0 0 1.1rem; color: var(--muted); }
+.cat-count {
+  font-size: .78rem;
+  color: var(--faint);
+  letter-spacing: .04em;
+}
+.cards { display: grid; gap: 1.15rem; }
+.card {
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+  padding: 1.15rem 1.2rem 1.05rem;
+  border-radius: 2px;
+}
+.card h3 {
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  line-height: 1.35;
+  margin: 0 0 .6rem;
+}
+.expl { margin: 0 0 1rem; }
+blockquote {
+  margin: 0 0 1rem;
+  padding: .85rem 1rem .7rem 1rem;
+  background: var(--quote);
+  border-left: 3px solid var(--accent);
+}
+blockquote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: .98rem;
+  line-height: 1.55;
+  font-style: italic;
+}
+.gloss {
+  margin: .65rem 0 0 !important;
+  font-family: var(--sans) !important;
+  font-style: normal !important;
+  font-size: .86rem !important;
+  color: var(--muted);
+  line-height: 1.6 !important;
+}
+.card-foot { margin-top: .2rem; }
+.src {
+  display: grid;
+  gap: .1rem;
+  text-decoration: none;
+  color: inherit;
+  font-size: .86rem;
+}
+.src:hover .src-name { text-decoration: underline; }
+.src-name { font-weight: 600; }
+.handle { font-family: var(--mono); font-size: .8em; color: var(--muted); }
+.src-meta { color: var(--muted); font-size: .8rem; display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; }
+.kind {
+  display: inline-block;
+  font-size: .68rem;
+  letter-spacing: .04em;
+  padding: .08rem .4rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.kind-official { background: var(--forest-soft); color: var(--forest); }
+.kind-employee { background: var(--accent-soft); color: var(--accent); }
+.kind-leadership { background: var(--lead-soft); color: var(--lead); }
+.also {
+  margin-top: 1rem;
+  padding-top: .8rem;
+  border-top: 1px dashed var(--rule);
+}
+.also h4 {
+  margin: 0 0 .45rem;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 650;
+}
+.also ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.also-note { color: var(--muted); font-size: .8rem; }
+#people, #docs, #scope {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-strong);
+}
+#people h2, #docs h2, #scope h2 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+.people { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.person {
+  padding: .9rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-raised);
+}
+.person p { margin: .4rem 0 0; color: var(--muted); font-size: .92rem; }
+.doc-list, .src-list, .scope-list {
+  padding-left: 1.15rem;
+}
+.doc-list li, .src-list li { margin: .35rem 0; }
+.src-list {
+  font-size: .88rem;
+  color: var(--muted);
+  max-height: 22rem;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  padding: .7rem 1rem .7rem 2rem;
+  background: var(--bg-raised);
+}
+.src-list time { font-family: var(--mono); font-size: .8em; margin-right: .4rem; color: var(--faint); }
+.empty {
+  padding: 1.2rem;
+  border: 1px dashed var(--rule-strong);
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+footer.site {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--faint);
+  font-size: .82rem;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; padding: 0 1rem 3rem; }
+  .sidenav {
+    position: sticky;
+    top: 0;
+    height: auto;
+    z-index: 8;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(12px);
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: .8rem 0 .7rem;
+    margin: 0 -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .sidenav nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: .2rem;
+    padding-bottom: .2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidenav nav a {
+    border-left: 0;
+    margin-left: 0;
+    white-space: nowrap;
+    padding: .3rem .55rem;
+    font-size: .8rem;
+  }
+  .sidenav p.tiny { display: none; }
+  .theme-row { margin-top: .5rem; }
+  .controls { top: 0; }
+  html { scroll-padding-top: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  .sidenav, .controls, .theme-row, .skip { display: none !important; }
+  .layout { display: block; max-width: none; }
+  .card { break-inside: avoid; box-shadow: none; }
+  a { color: inherit; }
+  body { background: white; color: black; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="layout">
+  <aside class="sidenav">
+    <p class="brand-kicker">Field guide</p>
+    <p class="brand">Grok Bot<br>官方玩法手册</p>
+    <p class="tiny">根据公开 X 帖整理，供本地打开、按类浏览，并回到原帖。</p>
+    <nav aria-label="分类">
+      <a href="#team">定位与组队</a>
+<a href="#coach">上手与教练</a>
+<a href="#skills">Skills 与 Routines</a>
+<a href="#tools">工具与连接</a>
+<a href="#safety">审批与安全</a>
+<a href="#code">用代码提效</a>
+<a href="#feedback">反馈与迭代</a>
+<a href="#xcollab">在 X 上协作</a>
+<a href="#other">其他实用玩法</a>
+<a href="#people">人物与来源</a>
+<a href="#docs">官方文档</a>
+    </nav>
+    <div class="theme-row" role="group" aria-label="外观">
+      <button type="button" data-theme-set="system" aria-pressed="true">跟随系统</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">浅色</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">深色</button>
+    </div>
+  </aside>
+  <main id="content">
+    <header class="hero">
+      <h1>Grok Bot 官方玩法手册</h1>
+      <hr class="hero-rule">
+      <p class="lede">这不是一份推文堆砌，而是一本可浏览的官方团队实践手册：按你真正会使用 Grok Bot 的方式分类，每则实践都尽量回到当事人自己的话，并链到原帖。收录范围仅限官方产品账号 <a href="https://x.com/bot" target="_blank" rel="noopener noreferrer">@bot</a>，以及可以确认属于 xAI / SpaceXSI / Grok Bot 团队或领导层的个人账号。社区创作者不在范围内，除非已证实为员工。</p>
+      <p class="meta-line">整理来源见下方人物索引。全部材料取自公开 X 帖与附属长文。最后更新：2026-12-05（北京时间）。共 34 则实践，引用 83 条链接。</p>
+    </header>
+
+    <div class="controls">
+      <label class="sr" for="q">搜索实践</label>
+      <input id="q" type="search" placeholder="搜索标题、做法、原文或账号……" autocomplete="off" enterkeyhint="search">
+      <div class="chips" role="group" aria-label="按作者筛选">
+        <button type="button" class="chip" data-author="all" aria-pressed="true">全部</button>
+<button type="button" class="chip" data-author="bot" aria-pressed="false">Grok Bot @bot</button>
+<button type="button" class="chip" data-author="poteto" aria-pressed="false">Lauren Tan @poteto</button>
+<button type="button" class="chip" data-author="mattyp" aria-pressed="false">Matt Palmer @mattyp</button>
+<button type="button" class="chip" data-author="roshan_s" aria-pressed="false">Roshan Sadanani @roshan_s</button>
+<button type="button" class="chip" data-author="benln" aria-pressed="false">Ben Lang @benln</button>
+<button type="button" class="chip" data-author="elonmusk" aria-pressed="false">Elon Musk @elonmusk</button>
+      </div>
+      <p id="result-count" aria-live="polite"></p>
+    </div>
+    <p id="empty" class="empty" hidden>没有符合当前搜索或筛选的实践。试试更短的关键词，或改选「全部」。</p>
+
+    <section class="cat" id="team">
+  <header class="cat-head">
+    <h2>定位与组队</h2>
+    <p>一个机器人一份工作、少而精、经理机器人、团队共享与模板。 <span class="cat-count">4 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="few-good-bots" data-cat="team" data-author="poteto" data-authors="elonmusk poteto" data-haystack="少而精，胜过一支庞大的机器人团队 lauren 把这条写在她的短指南第一条原则附近：你并不需要很多个机器人。几个高质量、职责清楚的机器人，往往比一支难管理的大团队更有用。后面 elon 说的「不要把海量工作堆给同一个机器人」，是同一思路的另一面。 you don’t need a lot of bots. a few good bots can be more useful and easier to manage than a large team 你并不需要很多个机器人。几个好用的，往往比一支庞大的团队更有用、也好管理得多。 few-good-bots lauren tan poteto grok bot / spacexsi elon musk elonmusk 过载单个机器人会漏球 https://x.com/elonmusk/status/2126413886576590925 https://x.com/poteto/status/2116576229319233596">
+  <h3>少而精，胜过一支庞大的机器人团队</h3>
+  <p class="expl">Lauren 把这条写在她的短指南第一条原则附近：你并不需要很多个机器人。几个高质量、职责清楚的机器人，往往比一支难管理的大团队更有用。后面 Elon 说的「不要把海量工作堆给同一个机器人」，是同一思路的另一面。</p>
+  <blockquote>
+    <p>you don’t need a lot of bots. a few good bots can be more useful and easier to manage than a large team</p>
+    <p class="gloss">你并不需要很多个机器人。几个好用的，往往比一支庞大的团队更有用、也好管理得多。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/elonmusk/status/2126413886576590925" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-28 04:32">2026-11-28 04:32 北京时间</time></span>
+  <span class="also-note">过载单个机器人会漏球</span>
+</a></li></ul></div>
+</article><article class="card" id="specialized-roles" data-cat="team" data-author="elonmusk" data-authors="elonmusk poteto" data-haystack="按岗位分工，再用经理机器人来协调 elon 把组队方式说得很直白：像人类公司一样，给机器人专门的角色；再设一个经理机器人来监督和协调。lauren 在短指南的后续里也写过「像经理一样思考」——怎样让机器人把事做到和你一样好、甚至更好，好把你解放出来做更有雄心的事。官方账号则用自己公司的会计与销售团队做了实例。 when using grok bots, it is important to create bots with specialized roles, just like a human company. you can then have a manager bot oversee and coordinate their work.
+
+just like a human employee, if you overload a single bot with a massive array of work, it will start dropping some of the balls. 使用 grok bot 时，要像人类公司一样设置专门角色，再用经理机器人来监督协调。若把海量工作压给同一个机器人，它就会开始漏球。 specialized-roles elon musk elonmusk 领导层 lauren tan poteto think like a manager https://x.com/poteto/status/2116580481236115933 elon musk elonmusk you can create an entire company made of grok bots! https://x.com/elonmusk/status/2123475464043786417 elon musk elonmusk the goal with grok bots is to enable you to build a whole company! https://x.com/elonmusk/status/2126428324012446090 https://x.com/elonmusk/status/2126413886576590925">
+  <h3>按岗位分工，再用经理机器人来协调</h3>
+  <p class="expl">Elon 把组队方式说得很直白：像人类公司一样，给机器人专门的角色；再设一个经理机器人来监督和协调。Lauren 在短指南的后续里也写过「像经理一样思考」——怎样让机器人把事做到和你一样好、甚至更好，好把你解放出来做更有雄心的事。官方账号则用自己公司的会计与销售团队做了实例。</p>
+  <blockquote>
+    <p>When using Grok Bots, it is important to create Bots with specialized roles, just like a human company. You can then have a manager bot oversee and coordinate their work.<br>
+<br><br>
+Just like a human employee, if you overload a single bot with a massive array of work, it will start dropping some of the balls.</p>
+    <p class="gloss">使用 Grok Bot 时，要像人类公司一样设置专门角色，再用经理机器人来监督协调。若把海量工作压给同一个机器人，它就会开始漏球。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/elonmusk/status/2126413886576590925" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-28 04:32">2026-11-28 04:32 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2116580481236115933" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:18">2026-11-01 01:18 北京时间</time></span>
+  <span class="also-note">think like a manager</span>
+</a></li>
+<li><a class="src" href="https://x.com/elonmusk/status/2123475464043786417" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-20 01:56">2026-11-20 01:56 北京时间</time></span>
+  <span class="also-note">You can create an entire company made of Grok Bots!</span>
+</a></li>
+<li><a class="src" href="https://x.com/elonmusk/status/2126428324012446090" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-28 05:29">2026-11-28 05:29 北京时间</time></span>
+  <span class="also-note">The goal with Grok Bots is to enable you to build a whole company!</span>
+</a></li></ul></div>
+</article><article class="card" id="team-shared-bots" data-cat="team" data-author="bot" data-authors="bot poteto roshan_s" data-haystack="把高质量机器人做成团队共享的同事 官方 @bot 多次用自己公司当例子：一个面向全公司的数据科学家 team bot；销售运营的 account intel / quote / deal 共享机器人；会计团队里五个专职角色，从开户到收款，按带人的方式入职、训练和管理。lauren 补充：若你在团队方案上，把机器人分享到 slack，既是把工作流交给同事，也是复用团队已经养好的机器人。2026 年 11 月的 1.0 则把「分享机器人、在 slack 和 teams 里协作、请它们进会」写成产品能力。 our team built a team bot that gives everyone at the company on-demand access to a data scientist.
+
+pms use data bot to investigate product usage, marketers use it to measure campaign results, and teams across the company use it to build dashboards and track key metrics. 团队做了一个 team bot，让公司里每个人都能随时调用一名数据科学家：产品经理查用量，市场测投放，各团队做看板、盯指标。 team-shared-bots grok bot bot 官方产品账号 grok bot bot 销售共享机器人：通话后更新 crm、准备报价、审非标条款并送审 https://x.com/bot/status/2115130760009273501 grok bot bot 会计团队五个专职机器人，按同事方式入职训练 https://x.com/bot/status/2122771386456551516 grok bot bot introducing team bots https://x.com/bot/status/2104661562715967548 grok bot bot grok bot 1.0：分享、在 slack/teams 协作、请进会议 https://x.com/bot/status/2120582957782200586 lauren tan poteto 团队方案里把机器人分享到 slack https://x.com/poteto/status/2116580481236115933 roshan sadanani roshan_s “agents as colleagues” 是 grok bot 的核心设计命题 https://x.com/roshan_s/status/2120624499716673617 https://x.com/bot/status/2117349540168876334">
+  <h3>把高质量机器人做成团队共享的同事</h3>
+  <p class="expl">官方 @bot 多次用自己公司当例子：一个面向全公司的数据科学家 Team Bot；销售运营的 Account Intel / Quote / Deal 共享机器人；会计团队里五个专职角色，从开户到收款，按带人的方式入职、训练和管理。Lauren 补充：若你在团队方案上，把机器人分享到 Slack，既是把工作流交给同事，也是复用团队已经养好的机器人。2026 年 11 月的 1.0 则把「分享机器人、在 Slack 和 Teams 里协作、请它们进会」写成产品能力。</p>
+  <blockquote>
+    <p>Our team built a Team Bot that gives everyone at the company on-demand access to a data scientist.<br>
+<br><br>
+PMs use Data Bot to investigate product usage, marketers use it to measure campaign results, and teams across the company use it to build dashboards and track key metrics.</p>
+    <p class="gloss">团队做了一个 Team Bot，让公司里每个人都能随时调用一名数据科学家：产品经理查用量，市场测投放，各团队做看板、盯指标。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/bot/status/2117349540168876334" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-03 04:14">2026-11-03 04:14 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/bot/status/2115130760009273501" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-28 01:17">2026-10-28 01:17 北京时间</time></span>
+  <span class="also-note">销售共享机器人：通话后更新 CRM、准备报价、审非标条款并送审</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2122771386456551516" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-18 03:18">2026-11-18 03:18 北京时间</time></span>
+  <span class="also-note">会计团队五个专职机器人，按同事方式入职训练</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2104661562715967548" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-29 03:56">2026-09-29 03:56 北京时间</time></span>
+  <span class="also-note">Introducing Team Bots</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2120582957782200586" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-12 02:22">2026-11-12 02:22 北京时间</time></span>
+  <span class="also-note">Grok Bot 1.0：分享、在 Slack/Teams 协作、请进会议</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2116580481236115933" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:18">2026-11-01 01:18 北京时间</time></span>
+  <span class="also-note">团队方案里把机器人分享到 Slack</span>
+</a></li>
+<li><a class="src" href="https://x.com/roshan_s/status/2120624499716673617" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-12 05:07">2026-11-12 05:07 北京时间</time></span>
+  <span class="also-note">“Agents as colleagues” 是 Grok Bot 的核心设计命题</span>
+</a></li></ul></div>
+</article><article class="card" id="dr-eggbot" data-cat="team" data-author="poteto" data-authors="poteto roshan_s" data-haystack="先请 dr eggbot 当你的机器人设计师 dr eggbot 是 lauren 自己的机器人设计师模板：她把自动化工作的方法教给了它，用来帮你创建高质量机器人。短指南把它列为第一条建议；长文结尾再次邀请读者安装。2026 年 11 月她发布了 v2 模板，带有新的自动化技能，和旧模板不同，需要重新安装，并让旧的 eggbot 把要保留的内容迁移过去。她后来也建议：如果用量吃紧，可以请 eggbot 帮你优化用量。 add dr eggbot to your team! he’s my bot designer that i use to create bots 把 dr eggbot 加进你的团队。他是我用来创建机器人的设计师。 dr-eggbot lauren tan poteto grok bot / spacexsi lauren tan poteto 长文《automate anything with grok bot》结尾：i taught everything i know about automating work to dr eggbot https://x.com/poteto/status/2123159537016533493 lauren tan poteto dr eggbot v2：重装新模板，并让旧 bot 迁移要保留的内容 https://x.com/poteto/status/2123159763626430464 lauren tan poteto 可请 eggbot 协助优化用量 https://x.com/poteto/status/2122780927466287345 roshan sadanani roshan_s 销售模板把 routines、skills、connectors 打成一套 https://x.com/roshan_s/status/2098192282768040152 https://x.com/poteto/status/2116576229319233596">
+  <h3>先请 Dr Eggbot 当你的机器人设计师</h3>
+  <p class="expl">Dr Eggbot 是 Lauren 自己的机器人设计师模板：她把自动化工作的方法教给了它，用来帮你创建高质量机器人。短指南把它列为第一条建议；长文结尾再次邀请读者安装。2026 年 11 月她发布了 v2 模板，带有新的自动化技能，和旧模板不同，需要重新安装，并让旧的 Eggbot 把要保留的内容迁移过去。她后来也建议：如果用量吃紧，可以请 Eggbot 帮你优化用量。</p>
+  <blockquote>
+    <p>add dr eggbot to your team! he’s my bot designer that i use to create bots</p>
+    <p class="gloss">把 Dr Eggbot 加进你的团队。他是我用来创建机器人的设计师。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  <span class="also-note">长文《Automate Anything with Grok Bot》结尾：I taught everything I know about automating work to Dr Eggbot</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2123159763626430464" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:01">2026-11-19 05:01 北京时间</time></span>
+  <span class="also-note">Dr Eggbot v2：重装新模板，并让旧 bot 迁移要保留的内容</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2122780927466287345" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-18 03:56">2026-11-18 03:56 北京时间</time></span>
+  <span class="also-note">可请 Eggbot 协助优化用量</span>
+</a></li>
+<li><a class="src" href="https://x.com/roshan_s/status/2098192282768040152" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-09-11 07:29">2026-09-11 07:29 北京时间</time></span>
+  <span class="also-note">销售模板把 routines、skills、connectors 打成一套</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="coach">
+  <header class="cat-head">
+    <h2>上手与教练</h2>
+    <p>先想目标、语音倾倒、先复述再动手、把判断教给它。 <span class="cat-count">6 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="goal-first" data-cat="coach" data-author="poteto" data-authors="poteto" data-haystack="先说目标，不要把步骤当成目标 这是 lauren 长文的核心。自动化由「目标」和「过程」组成；人们常把填表、发邮件这类步骤误认成目标。先问这件事最后要达成什么、对业务意味着什么（增收还是降本），再让机器人去设计或改进过程。她甚至建议：先给机器人一个目标，让它给自己起名；说不清目标时，就请它采访你，直到双方都满意。 one mistake i often see is that people confuse the process for the goal. for example, you may already have a well-defined process at work for the tasks that you do. but the goal is not to fill up a form, or to send an email. that’s just a step in the process.
+
+instead, think about the goal at the end: what is this process for, and where does it fit into the business? 我常见的错误是把过程当成目标。填表、发邮件只是步骤。先想清楚这件事最终要达成什么、它在业务里处在哪一环。 goal-first lauren tan poteto grok bot / spacexsi lauren tan poteto 长文原文：automate anything with grok bot https://x.com/i/article/2122921713864171520 https://x.com/poteto/status/2123159537016533493">
+  <h3>先说目标，不要把步骤当成目标</h3>
+  <p class="expl">这是 Lauren 长文的核心。自动化由「目标」和「过程」组成；人们常把填表、发邮件这类步骤误认成目标。先问这件事最后要达成什么、对业务意味着什么（增收还是降本），再让机器人去设计或改进过程。她甚至建议：先给机器人一个目标，让它给自己起名；说不清目标时，就请它采访你，直到双方都满意。</p>
+  <blockquote>
+    <p>One mistake I often see is that people confuse the process for the goal. For example, you may already have a well-defined process at work for the tasks that you do. But the goal is not to fill up a form, or to send an email. That’s just a step in the process.<br>
+<br><br>
+Instead, think about the goal at the end: what is this process for, and where does it fit into the business?</p>
+    <p class="gloss">我常见的错误是把过程当成目标。填表、发邮件只是步骤。先想清楚这件事最终要达成什么、它在业务里处在哪一环。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/i/article/2122921713864171520" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  <span class="also-note">长文原文：Automate Anything with Grok Bot</span>
+</a></li></ul></div>
+</article><article class="card" id="onboard-like-hire" data-cat="coach" data-author="poteto" data-authors="bot elonmusk poteto" data-haystack="把它当成新同事来入职，并把最难的活交给它 官方团队反复使用同一个比喻：你雇了一个人，会怎样带他入职？lauren 说先介绍你自己和工作，再问机器人能如何帮你自动化；语音独白时，按带新人的方式把工作流走一遍。elon 的说法更硬：把最难的工作交给它，就像雇了一名出色的员工；也要把它当成非常聪明的雇员来对待。官方会计团队的例子也是「按带人类同事的方式入职、训练和管理」。 imagine you hired an intern, how would you onboard them and help them do the work correctly and efficiently? introduce yourself to your bot and describe the work you do, then ask it how it can help you automate it 想象你雇了一名实习生：你会怎样带他入职、让他把事情做对做高效？先介绍你自己和工作，再问机器人能怎样帮你自动化。 onboard-like-hire lauren tan poteto grok bot / spacexsi lauren tan poteto walk bot through it like you would if you hired someone https://x.com/poteto/status/2122774297840398639 elon musk elonmusk give grok @bot your hardest jobs, as though you had hired an exceptional employee https://x.com/elonmusk/status/2126964230603612423 elon musk elonmusk treat grok @bot like a really smart employee https://x.com/elonmusk/status/2123161902683746640 grok bot bot we onboard, train, and manage them just like human teammates. https://x.com/bot/status/2122771386456551516 https://x.com/poteto/status/2116576229319233596">
+  <h3>把它当成新同事来入职，并把最难的活交给它</h3>
+  <p class="expl">官方团队反复使用同一个比喻：你雇了一个人，会怎样带他入职？Lauren 说先介绍你自己和工作，再问机器人能如何帮你自动化；语音独白时，按带新人的方式把工作流走一遍。Elon 的说法更硬：把最难的工作交给它，就像雇了一名出色的员工；也要把它当成非常聪明的雇员来对待。官方会计团队的例子也是「按带人类同事的方式入职、训练和管理」。</p>
+  <blockquote>
+    <p>imagine you hired an intern, how would you onboard them and help them do the work correctly and efficiently? introduce yourself to your bot and describe the work you do, then ask it how it can help you automate it</p>
+    <p class="gloss">想象你雇了一名实习生：你会怎样带他入职、让他把事情做对做高效？先介绍你自己和工作，再问机器人能怎样帮你自动化。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2122774297840398639" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-18 03:30">2026-11-18 03:30 北京时间</time></span>
+  <span class="also-note">walk bot through it like you would if you hired someone</span>
+</a></li>
+<li><a class="src" href="https://x.com/elonmusk/status/2126964230603612423" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-29 16:59">2026-11-29 16:59 北京时间</time></span>
+  <span class="also-note">Give Grok @Bot your hardest jobs, as though you had hired an exceptional employee</span>
+</a></li>
+<li><a class="src" href="https://x.com/elonmusk/status/2123161902683746640" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-19 05:10">2026-11-19 05:10 北京时间</time></span>
+  <span class="also-note">Treat Grok @Bot like a really smart employee</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2122771386456551516" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-18 03:18">2026-11-18 03:18 北京时间</time></span>
+  <span class="also-note">We onboard, train, and manage them just like human teammates.</span>
+</a></li></ul></div>
+</article><article class="card" id="voice-dump-restate" data-cat="coach" data-author="poteto" data-authors="poteto" data-haystack="用语音把上下文倾倒出来，先让它用自己的话复述 lauren 称这是她最喜欢的技巧。打开语音或转写，连续讲上大约十分钟，不用先整理逻辑；在发送之前，要求它 “restate this in your own words”，确认理解无误后再开始执行。长文里她把这句话写进了入职提示：先复述目标和过程，先不要动手。独白里记得提到你实际使用的工具和 app，机器人会据此申请连接，也可以请它把技能存下来，好按你的方式重复工作流。 the best way to do this is to use voice dictation and just talk for 10 minutes telling it everything it needs to know about your workflows. walk bot through it like you would if you hired someone, and you’re onboarding them
+
+just before you send the message, ask it to restate it back to you in its own words to confirm it got what you said right. 最好的办法是用语音口授，连续讲十分钟，把工作流需要知道的一切告诉它。发送前，请它用自己的话复述，确认听懂了再动手。 voice-dump-restate lauren tan poteto grok bot / spacexsi lauren tan poteto 短指南里的同一条：voice mode / transcription，然后 restate this in your own words https://x.com/poteto/status/2116576229319233596 lauren tan poteto 长文提示词：before you begin, restate what you think my goal and process is… i don’t want you to start executing on this yet https://x.com/i/article/2122921713864171520 https://x.com/poteto/status/2122774297840398639">
+  <h3>用语音把上下文倾倒出来，先让它用自己的话复述</h3>
+  <p class="expl">Lauren 称这是她最喜欢的技巧。打开语音或转写，连续讲上大约十分钟，不用先整理逻辑；在发送之前，要求它 “restate this in your own words”，确认理解无误后再开始执行。长文里她把这句话写进了入职提示：先复述目标和过程，先不要动手。独白里记得提到你实际使用的工具和 App，机器人会据此申请连接，也可以请它把技能存下来，好按你的方式重复工作流。</p>
+  <blockquote>
+    <p>the best way to do this is to use voice dictation and just talk for 10 minutes telling it everything it needs to know about your workflows. walk bot through it like you would if you hired someone, and you’re onboarding them<br>
+<br><br>
+just before you send the message, ask it to restate it back to you in its own words to confirm it got what you said right.</p>
+    <p class="gloss">最好的办法是用语音口授，连续讲十分钟，把工作流需要知道的一切告诉它。发送前，请它用自己的话复述，确认听懂了再动手。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2122774297840398639" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-18 03:30">2026-11-18 03:30 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  <span class="also-note">短指南里的同一条：voice mode / transcription，然后 restate this in your own words</span>
+</a></li>
+<li><a class="src" href="https://x.com/i/article/2122921713864171520" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  <span class="also-note">长文提示词：Before you begin, restate what you think my goal and process is… I don’t want you to start executing on this yet</span>
+</a></li></ul></div>
+</article><article class="card" id="teach-judgment" data-cat="coach" data-author="poteto" data-authors="poteto" data-haystack="把只可意会的判断，用真实例子教给它 长文里 lauren 提醒：讲解过程时，人很容易漏掉那些「自己做时想都不想」的判断——哪项服务更久、谁能做哪项工作、何时该在预约之间留空隙。这些对你显而易见，机器人却需要。先给几个真实例子，包括出错或必须改做法的例子，问它会怎么处理，再给反馈。也可以请它反过来采访你：决策依据、信息来源、如何验收、何时该来问你。说不清自己想要什么时，她另有一招：直接告诉机器人 “i lack the vocabulary to describe what i want”，再用 pstack 的 /sharpen，并用 /in-your-own-words 确认它是否真懂。 one thing that’s easy to forget when explaining a process is how much you do without really thinking about it. if you’re booking customers, you probably know which services take longer, who can do each job, and when to leave extra time between appointments. these decisions might feel obvious to you, but your bot needs that context too. 讲解过程时，人很容易忘掉那些自己做时不假思索的判断。它们对你是显然的，机器人却需要这些上下文。 teach-judgment lauren tan poteto grok bot / spacexsi lauren tan poteto 发布长文的主帖 https://x.com/poteto/status/2123159537016533493 lauren tan poteto 告诉它 “i lack the vocabulary…”，配合 /sharpen 与 /in-your-own-words https://x.com/poteto/status/2119313621188849806 https://x.com/i/article/2122921713864171520">
+  <h3>把只可意会的判断，用真实例子教给它</h3>
+  <p class="expl">长文里 Lauren 提醒：讲解过程时，人很容易漏掉那些「自己做时想都不想」的判断——哪项服务更久、谁能做哪项工作、何时该在预约之间留空隙。这些对你显而易见，机器人却需要。先给几个真实例子，包括出错或必须改做法的例子，问它会怎么处理，再给反馈。也可以请它反过来采访你：决策依据、信息来源、如何验收、何时该来问你。说不清自己想要什么时，她另有一招：直接告诉机器人 “i lack the vocabulary to describe what i want”，再用 pstack 的 /sharpen，并用 /in-your-own-words 确认它是否真懂。</p>
+  <blockquote>
+    <p>One thing that’s easy to forget when explaining a process is how much you do without really thinking about it. If you’re booking customers, you probably know which services take longer, who can do each job, and when to leave extra time between appointments. These decisions might feel obvious to you, but your bot needs that context too.</p>
+    <p class="gloss">讲解过程时，人很容易忘掉那些自己做时不假思索的判断。它们对你是显然的，机器人却需要这些上下文。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/i/article/2122921713864171520" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  <span class="also-note">发布长文的主帖</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2119313621188849806" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-08 14:18">2026-11-08 14:18 北京时间</time></span>
+  <span class="also-note">告诉它 “i lack the vocabulary…”，配合 /sharpen 与 /in-your-own-words</span>
+</a></li></ul></div>
+</article><article class="card" id="ask-bot-for-practices" data-cat="coach" data-author="benln" data-authors="benln" data-haystack="让机器人去读官方指南和帖子，再为你的团队提建议 ben lang 把这条写成可直接照做的提示：告诉你的 @bot，去读最新的官方指南，并针对你现有的机器人推荐最佳实践；也可以让它阅读官方近期帖子，给团队提做法和点子。这和 lauren「标记 @bot，请它读一篇帖并带你做」是同一类上手方式。官方指南入口见他帖中的 grok.com/guides/bot。 tip: tell your @bot to go through our newest guides and recommend best practices for your bots 提示：让你的 @bot 通读我们最新的指南，并针对你的机器人推荐最佳实践。 ask-bot-for-practices ben lang benln building @spacexsi ben lang benln tell your @bot to go through our recent posts and recommend best practices + ideas for your team https://x.com/benln/status/2123053296722067547 https://x.com/benln/status/2128134475250827449">
+  <h3>让机器人去读官方指南和帖子，再为你的团队提建议</h3>
+  <p class="expl">Ben Lang 把这条写成可直接照做的提示：告诉你的 @bot，去读最新的官方指南，并针对你现有的机器人推荐最佳实践；也可以让它阅读官方近期帖子，给团队提做法和点子。这和 Lauren「标记 @bot，请它读一篇帖并带你做」是同一类上手方式。官方指南入口见他帖中的 grok.com/guides/bot。</p>
+  <blockquote>
+    <p>Tip: tell your @bot to go through our newest guides and recommend best practices for your Bots</p>
+    <p class="gloss">提示：让你的 @bot 通读我们最新的指南，并针对你的机器人推荐最佳实践。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/benln/status/2128134475250827449" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Ben Lang</span> <span class="handle">@benln</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-02 22:29">2026-12-02 22:29 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/benln/status/2123053296722067547" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Ben Lang</span> <span class="handle">@benln</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-18 21:58">2026-11-18 21:58 北京时间</time></span>
+  <span class="also-note">Tell your @bot to go through our recent posts and recommend best practices + ideas for your team</span>
+</a></li></ul></div>
+</article><article class="card" id="ambitious-tasks" data-cat="coach" data-author="poteto" data-authors="bot elonmusk poteto" data-haystack="把有雄心的、端到端的任务交给它 lauren 认为许多人还没用满 grok bot 的潜力。她建议把更有野心的任务交给它：帮你省钱、找客户、把工作流从头管到尾；连接器给的上下文越多，它越能同时当同事和私人助理。elon 多次强调把最难的问题和工作交给它。官方小商业例子则是用连接器把记账、门店、销售和营销串起来。 try giving bot your most ambitious tasks. ask it to help you save money, help you find new customers/clients, and handle your workflows from end to end. you will find that bot will pay for itself many times over 试着把最有雄心的任务交给它：帮你省钱、找客户，并把工作流从头管到尾。你会发现它能回本许多倍。 ambitious-tasks lauren tan poteto grok bot / spacexsi elon musk elonmusk give grok bot your hardest problems https://x.com/elonmusk/status/2126438008748384711 grok bot bot 连接器可让小企业端到端跑记账、门店、销售和营销 https://x.com/bot/status/2128207130079658268 lauren tan poteto you can run your entire business with grok @bot https://x.com/poteto/status/2128208354845581697 https://x.com/poteto/status/2122774297840398639">
+  <h3>把有雄心的、端到端的任务交给它</h3>
+  <p class="expl">Lauren 认为许多人还没用满 Grok Bot 的潜力。她建议把更有野心的任务交给它：帮你省钱、找客户、把工作流从头管到尾；连接器给的上下文越多，它越能同时当同事和私人助理。Elon 多次强调把最难的问题和工作交给它。官方小商业例子则是用连接器把记账、门店、销售和营销串起来。</p>
+  <blockquote>
+    <p>try giving bot your most ambitious tasks. ask it to help you save money, help you find new customers/clients, and handle your workflows from end to end. you will find that bot will pay for itself many times over</p>
+    <p class="gloss">试着把最有雄心的任务交给它：帮你省钱、找客户，并把工作流从头管到尾。你会发现它能回本许多倍。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2122774297840398639" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-18 03:30">2026-11-18 03:30 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/elonmusk/status/2126438008748384711" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-28 06:08">2026-11-28 06:08 北京时间</time></span>
+  <span class="also-note">Give Grok Bot your hardest problems</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2128207130079658268" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-12-03 03:18">2026-12-03 03:18 北京时间</time></span>
+  <span class="also-note">连接器可让小企业端到端跑记账、门店、销售和营销</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2128208354845581697" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-03 03:23">2026-12-03 03:23 北京时间</time></span>
+  <span class="also-note">you can run your entire business with grok @bot</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="skills">
+  <header class="cat-head">
+    <h2>Skills 与 Routines</h2>
+    <p>把做法存成技能；定时与事件触发；留意频率和用量。 <span class="cat-count">3 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="save-skills" data-cat="skills" data-author="poteto" data-authors="poteto" data-haystack="边教边让它为自己写技能，并单独保存 lauren 的短指南建议：在你教它做事的同时，让机器人为自己创建 skills，这样即使对话很长，做法也能保持稳定。你还可以请它建一个私有 github 仓库，把技能独立保存下来。语音入职那条里她再次提到：提到常用工具后，也可以请它把技能存下来，好按你喜欢的方式重复工作流。 tell your bots to create skills for itself as you give it instructions on how to do tasks. this lets them do them more consistently even over long conversations. you can even ask it to create a private github repo for you to store all your skills if you want them preserved independently 一边下指令，一边让机器人为自己创建技能，长对话里做法也能更稳定。若希望技能被独立保存，可以请它建一个私有 github 仓库。 save-skills lauren tan poteto grok bot / spacexsi lauren tan poteto you can also ask bot to save its own skills so it can repeat your workflows exactly how you like it https://x.com/poteto/status/2122774297840398639 https://x.com/poteto/status/2116576229319233596">
+  <h3>边教边让它为自己写技能，并单独保存</h3>
+  <p class="expl">Lauren 的短指南建议：在你教它做事的同时，让机器人为自己创建 skills，这样即使对话很长，做法也能保持稳定。你还可以请它建一个私有 GitHub 仓库，把技能独立保存下来。语音入职那条里她再次提到：提到常用工具后，也可以请它把技能存下来，好按你喜欢的方式重复工作流。</p>
+  <blockquote>
+    <p>tell your bots to create skills for itself as you give it instructions on how to do tasks. this lets them do them more consistently even over long conversations. you can even ask it to create a private github repo for you to store all your skills if you want them preserved independently</p>
+    <p class="gloss">一边下指令，一边让机器人为自己创建技能，长对话里做法也能更稳定。若希望技能被独立保存，可以请它建一个私有 GitHub 仓库。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2122774297840398639" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-18 03:30">2026-11-18 03:30 北京时间</time></span>
+  <span class="also-note">you can also ask bot to save its own skills so it can repeat your workflows exactly how you like it</span>
+</a></li></ul></div>
+</article><article class="card" id="routines-schedule-event" data-cat="skills" data-author="poteto" data-authors="bot mattyp poteto" data-haystack="用 routines 让它主动干活：定时，或订阅事件 没有 routine 时，机器人通常只在你开口时工作。lauren 说可以设定时任务（例如每天早上检查问题跟踪器），也可以设订阅型 routine（例如一收到某客户邮件，就摘要并写入 notion）。长文补充：直接请它帮你把 routine 建好。matt 后来解释了产品上的关键变化：以前多是按时间醒来轮询，现在可以被事件唤醒——slack/teams 消息、邮件、工单等——既省用量，也更接近 “if this then that”。 routines help your bot be more proactive. you can setup a scheduled one, like “check our issue tracker every morning for new bugs”, or a subscription routine that responds to something happening, like “whenever i get an email from client x, automatically summarize and add their feedback and suggestions to my notion doc” routines 让机器人更主动。可以设定时任务，例如每天早上检查问题跟踪器；也可以订阅事件，例如一收到某客户邮件，就自动摘要并写入 notion。 routines-schedule-event lauren tan poteto grok bot / spacexsi lauren tan poteto ask your bot to set it up；先从「你开口它才做」起步，再逐步自动起来 https://x.com/i/article/2122921713864171520 grok bot bot 事件一发生就开始干，而不是按计划去轮询应用 https://x.com/bot/status/2127825509849743636 matt palmer mattyp 事件唤醒：邮件收据到达就去 quickbooks 报销，更省 token https://x.com/mattyp/status/2127876249452511497 https://x.com/poteto/status/2116580481236115933">
+  <h3>用 Routines 让它主动干活：定时，或订阅事件</h3>
+  <p class="expl">没有 routine 时，机器人通常只在你开口时工作。Lauren 说可以设定时任务（例如每天早上检查问题跟踪器），也可以设订阅型 routine（例如一收到某客户邮件，就摘要并写入 Notion）。长文补充：直接请它帮你把 routine 建好。Matt 后来解释了产品上的关键变化：以前多是按时间醒来轮询，现在可以被事件唤醒——Slack/Teams 消息、邮件、工单等——既省用量，也更接近 “if this then that”。</p>
+  <blockquote>
+    <p>routines help your bot be more proactive. you can setup a scheduled one, like “check our issue tracker every morning for new bugs”, or a subscription routine that responds to something happening, like “whenever i get an email from client X, automatically summarize and add their feedback and suggestions to my notion doc”</p>
+    <p class="gloss">Routines 让机器人更主动。可以设定时任务，例如每天早上检查问题跟踪器；也可以订阅事件，例如一收到某客户邮件，就自动摘要并写入 Notion。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116580481236115933" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:18">2026-11-01 01:18 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/i/article/2122921713864171520" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  <span class="also-note">Ask your bot to set it up；先从「你开口它才做」起步，再逐步自动起来</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2127825509849743636" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-12-02 02:01">2026-12-02 02:01 北京时间</time></span>
+  <span class="also-note">事件一发生就开始干，而不是按计划去轮询应用</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2127876249452511497" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-02 05:23">2026-12-02 05:23 北京时间</time></span>
+  <span class="also-note">事件唤醒：邮件收据到达就去 QuickBooks 报销，更省 token</span>
+</a></li></ul></div>
+</article><article class="card" id="routine-cost" data-cat="skills" data-author="poteto" data-authors="benln mattyp poteto" data-haystack="routines 太勤会很贵：定时最多到小时，订阅先过滤；能改事件驱动就改 lauren 在 11 月初就提醒：routine 触发太勤会很贵。定时任务她建议的最高频率是每小时一次；订阅型应当先过滤事件。12 月初官方上线更完整的事件驱动后，她、matt 和 ben 都把同一条说得更具体：让机器人把 routines 改成基于事件的，只在需要时醒来，用量也能撑得更久。ben 的说法是直接告诉你的主机器人，把所有机器人的 routines 都切过去。 routines can be expensive if they fire too often. hourly is the most frequent interval i would recommend for scheduled ones, and for a subscription you should filter the events first routines 触发太勤会很贵。定时任务我建议的最高频率是每小时；订阅型应当先过滤事件。 routine-cost lauren tan poteto grok bot / spacexsi lauren tan poteto ask your bot to convert your routines to event based ones so it only wakes when it needs to https://x.com/poteto/status/2127826975704088770 ben lang benln tip to save on grok bot usage: tell your primary @bot to switch all your bots&#x27; routines to this https://x.com/benln/status/2128488290630193591 matt palmer mattyp this is great, because it means bot uses fewer tokens checking for things https://x.com/mattyp/status/2127876249452511497 https://x.com/poteto/status/2116580481236115933">
+  <h3>Routines 太勤会很贵：定时最多到小时，订阅先过滤；能改事件驱动就改</h3>
+  <p class="expl">Lauren 在 11 月初就提醒：routine 触发太勤会很贵。定时任务她建议的最高频率是每小时一次；订阅型应当先过滤事件。12 月初官方上线更完整的事件驱动后，她、Matt 和 Ben 都把同一条说得更具体：让机器人把 routines 改成基于事件的，只在需要时醒来，用量也能撑得更久。Ben 的说法是直接告诉你的主机器人，把所有机器人的 routines 都切过去。</p>
+  <blockquote>
+    <p>routines can be expensive if they fire too often. hourly is the most frequent interval i would recommend for scheduled ones, and for a subscription you should filter the events first</p>
+    <p class="gloss">Routines 触发太勤会很贵。定时任务我建议的最高频率是每小时；订阅型应当先过滤事件。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116580481236115933" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:18">2026-11-01 01:18 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2127826975704088770" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-02 02:07">2026-12-02 02:07 北京时间</time></span>
+  <span class="also-note">ask your bot to convert your routines to event based ones so it only wakes when it needs to</span>
+</a></li>
+<li><a class="src" href="https://x.com/benln/status/2128488290630193591" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Ben Lang</span> <span class="handle">@benln</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-03 21:55">2026-12-03 21:55 北京时间</time></span>
+  <span class="also-note">Tip to save on Grok Bot usage: Tell your primary @bot to switch all your Bots&#x27; routines to this</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2127876249452511497" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-02 05:23">2026-12-02 05:23 北京时间</time></span>
+  <span class="also-note">this is great, because it means bot uses fewer tokens checking for things</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="tools">
+  <header class="cat-head">
+    <h2>工具与连接</h2>
+    <p>连接器、保险库、登录、Mac 与 App、机器人自己的邮箱。 <span class="cat-count">5 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="connectors-context" data-cat="tools" data-author="poteto" data-authors="bot poteto" data-haystack="连接器和上下文，是把机器人用满的最好办法之一 lauren 说，要充分利用 grok bot，最好的办法之一就是用上众多连接器：它能看到的上下文和工具越多，对工作和生活就越有帮助。短指南里她把连接器、保险库（vault）、以及你日常使用的全部工具并列。具体例子包括：看家人消息并更新日历上的重要事件；看潜在客户消息并协助管理预约。官方之后持续宣布 quickbooks、finance（plaid）、shopify、salesforce 等连接器，方向都是同一条：把工具接上，它才能端到端做事。 one of the best ways to get the most out of grok bot is with our many connectors. the more context and tools your bot has, the more helpful it can be to your work and life!
+
+try asking bot to look at messages from your family and update your calendar for important events
+
+or look at messages from potential clients for your small business and help manage your bookings 用好众多连接器，是把 grok bot 用满的最好办法之一。上下文和工具越多，它越能帮上忙。例如看家人消息并更新日历，或看潜在客户消息并协助管理预约。 connectors-context lauren tan poteto grok bot / spacexsi lauren tan poteto add connectors, use the vault, and give access to all the tools you use https://x.com/poteto/status/2116576229319233596 lauren tan poteto the more context you give it through connectors, the more powerful and capable it becomes https://x.com/poteto/status/2122774297840398639 grok bot bot quickbooks：查现金流、利润、谁还欠款，并起草发票与催款供你批准 https://x.com/bot/status/2123840024747946383 grok bot bot finance：连接银行、卡片和投资账户 https://x.com/bot/status/2103936247995752705 grok bot bot shopify：查订单、库存、维护商品页 https://x.com/bot/status/2108228871938359347 grok bot bot 销售向：salesforce、hubspot、gong、clay、granola 等 https://x.com/bot/status/2098183353665261979 https://x.com/poteto/status/2120967515224609057">
+  <h3>连接器和上下文，是把机器人用满的最好办法之一</h3>
+  <p class="expl">Lauren 说，要充分利用 Grok Bot，最好的办法之一就是用上众多连接器：它能看到的上下文和工具越多，对工作和生活就越有帮助。短指南里她把连接器、保险库（vault）、以及你日常使用的全部工具并列。具体例子包括：看家人消息并更新日历上的重要事件；看潜在客户消息并协助管理预约。官方之后持续宣布 QuickBooks、Finance（Plaid）、Shopify、Salesforce 等连接器，方向都是同一条：把工具接上，它才能端到端做事。</p>
+  <blockquote>
+    <p>one of the best ways to get the most out of grok bot is with our many connectors. the more context and tools your bot has, the more helpful it can be to your work and life!<br>
+<br><br>
+try asking bot to look at messages from your family and update your calendar for important events<br>
+<br><br>
+or look at messages from potential clients for your small business and help manage your bookings</p>
+    <p class="gloss">用好众多连接器，是把 Grok Bot 用满的最好办法之一。上下文和工具越多，它越能帮上忙。例如看家人消息并更新日历，或看潜在客户消息并协助管理预约。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2120967515224609057" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-13 03:50">2026-11-13 03:50 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  <span class="also-note">add connectors, use the vault, and give access to all the tools you use</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2122774297840398639" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-18 03:30">2026-11-18 03:30 北京时间</time></span>
+  <span class="also-note">the more context you give it through connectors, the more powerful and capable it becomes</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2123840024747946383" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-21 02:04">2026-11-21 02:04 北京时间</time></span>
+  <span class="also-note">QuickBooks：查现金流、利润、谁还欠款，并起草发票与催款供你批准</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2103936247995752705" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-27 03:54">2026-09-27 03:54 北京时间</time></span>
+  <span class="also-note">Finance：连接银行、卡片和投资账户</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2108228871938359347" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-09 00:11">2026-10-09 00:11 北京时间</time></span>
+  <span class="also-note">Shopify：查订单、库存、维护商品页</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2098183353665261979" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-11 06:54">2026-09-11 06:54 北京时间</time></span>
+  <span class="also-note">销售向：Salesforce、HubSpot、Gong、Clay、Granola 等</span>
+</a></li></ul></div>
+</article><article class="card" id="vault-email-logins" data-cat="tools" data-author="poteto" data-authors="benln bot poteto roshan_s" data-haystack="用保险库保存登录与支付；给机器人自己的邮箱和账号 短指南建议使用 vault，并可以请机器人为自己开设邮箱、注册独立账号，以便职责分离。官方随后宣布：grok bot 拥有自己的邮箱，可用来注册服务、联系商家、约时间；也可以保存登录、卡片和联系信息，一次添加、安全记住。1password 的用法是：你批准要分享的登录项，由机器人代为填入，秘密仍留在密码管理器里。ben 还提到可为机器人邮箱设置别名。matt 在 12 月初的更新视频里把「vault 与支付」单独列为一节。 add connectors, use the vault, and give access to all the tools you use to do your work. you can also ask your bot to setup its own email and it can sign up for its own accounts for better separation 加上连接器，使用保险库，并开放你工作所需的工具。也可以请机器人为自己开设邮箱、注册独立账号，好把职责分开。 vault-email-logins lauren tan poteto grok bot / spacexsi grok bot bot grok bot now has its own email. https://x.com/bot/status/2108609764766908772 grok bot bot grok bot can now save your logins, cards, and contact information. https://x.com/bot/status/2113717946019397910 grok bot bot approve the logins you want to share, and your bot signs in for you. https://x.com/bot/status/2113332983226831339 grok bot bot share items in a vault, approve each fill, and the secrets stay in your password manager. https://x.com/bot/status/2100335532597502311 ben lang benln 更新说明里提到 aliases for your bot email https://x.com/benln/status/2113258261977928050 roshan sadanani roshan_s 早期补充：也可以给机器人自己的 slack 登录 https://x.com/roshan_s/status/2087272357845217318 https://x.com/poteto/status/2116576229319233596">
+  <h3>用保险库保存登录与支付；给机器人自己的邮箱和账号</h3>
+  <p class="expl">短指南建议使用 vault，并可以请机器人为自己开设邮箱、注册独立账号，以便职责分离。官方随后宣布：Grok Bot 拥有自己的邮箱，可用来注册服务、联系商家、约时间；也可以保存登录、卡片和联系信息，一次添加、安全记住。1Password 的用法是：你批准要分享的登录项，由机器人代为填入，秘密仍留在密码管理器里。Ben 还提到可为机器人邮箱设置别名。Matt 在 12 月初的更新视频里把「Vault 与支付」单独列为一节。</p>
+  <blockquote>
+    <p>add connectors, use the vault, and give access to all the tools you use to do your work. you can also ask your bot to setup its own email and it can sign up for its own accounts for better separation</p>
+    <p class="gloss">加上连接器，使用保险库，并开放你工作所需的工具。也可以请机器人为自己开设邮箱、注册独立账号，好把职责分开。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/bot/status/2108609764766908772" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-10 01:25">2026-10-10 01:25 北京时间</time></span>
+  <span class="also-note">Grok Bot now has its own email.</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2113717946019397910" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-24 03:43">2026-10-24 03:43 北京时间</time></span>
+  <span class="also-note">Grok Bot can now save your logins, cards, and contact information.</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2113332983226831339" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-23 02:13">2026-10-23 02:13 北京时间</time></span>
+  <span class="also-note">Approve the logins you want to share, and your Bot signs in for you.</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2100335532597502311" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-17 05:26">2026-09-17 05:26 北京时间</time></span>
+  <span class="also-note">Share items in a vault, approve each fill, and the secrets stay in your password manager.</span>
+</a></li>
+<li><a class="src" href="https://x.com/benln/status/2113258261977928050" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Ben Lang</span> <span class="handle">@benln</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-10-22 21:16">2026-10-22 21:16 北京时间</time></span>
+  <span class="also-note">更新说明里提到 Aliases for your Bot email</span>
+</a></li>
+<li><a class="src" href="https://x.com/roshan_s/status/2087272357845217318" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-08-12 04:18">2026-08-12 04:18 北京时间</time></span>
+  <span class="also-note">早期补充：也可以给机器人自己的 Slack 登录</span>
+</a></li></ul></div>
+</article><article class="card" id="mac-ios-apps" data-cat="tools" data-author="bot" data-authors="benln bot mattyp" data-haystack="让它使用 mac 与手机上的消息、邮件、日历和通讯录 官方 @bot 宣布：mac 上的 grok bot 可以使用 messages、mail、notes、reminders、calendar、location 和 contacts。更早一些，日历、提醒和通讯录等也已在 ios 与 android 上滚动推出。lauren 补充了一种具体用法：请机器人看家人或客户的消息，并更新日历、管理预约。ben 对用户的实用答复是：试着让你的机器人自己启用这些能力。把机器人设成 iphone 动作按钮后，按住即可进入语音通话——官方和 matt 都演示过。 grok bot on mac can now use messages, mail, notes, reminders, calendar, location, and contacts. mac 上的 grok bot 现在可以使用信息、邮件、备忘录、提醒、日历、位置和通讯录。 mac-ios-apps grok bot bot 官方产品账号 grok bot bot ios 与 android 上的日历、提醒、通讯录等 https://x.com/bot/status/2113393684209176718 ben lang benln try asking your bot to enable this https://x.com/benln/status/2122338239176671638 grok bot bot 设为 iphone 动作按钮，按下即可与 bot 通话 https://x.com/bot/status/2112252507762368684 matt palmer mattyp set the button to a grok bot shortcut, hold it down, and you&#x27;re on a voice call with your bot https://x.com/mattyp/status/2125648645072752656 https://x.com/bot/status/2120946968403095906">
+  <h3>让它使用 Mac 与手机上的消息、邮件、日历和通讯录</h3>
+  <p class="expl">官方 @bot 宣布：Mac 上的 Grok Bot 可以使用 Messages、Mail、Notes、Reminders、Calendar、Location 和 Contacts。更早一些，日历、提醒和通讯录等也已在 iOS 与 Android 上滚动推出。Lauren 补充了一种具体用法：请机器人看家人或客户的消息，并更新日历、管理预约。Ben 对用户的实用答复是：试着让你的机器人自己启用这些能力。把机器人设成 iPhone 动作按钮后，按住即可进入语音通话——官方和 Matt 都演示过。</p>
+  <blockquote>
+    <p>Grok Bot on Mac can now use Messages, Mail, Notes, Reminders, Calendar, Location, and Contacts.</p>
+    <p class="gloss">Mac 上的 Grok Bot 现在可以使用信息、邮件、备忘录、提醒、日历、位置和通讯录。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/bot/status/2120946968403095906" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-13 02:28">2026-11-13 02:28 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/bot/status/2113393684209176718" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-23 06:14">2026-10-23 06:14 北京时间</time></span>
+  <span class="also-note">iOS 与 Android 上的日历、提醒、通讯录等</span>
+</a></li>
+<li><a class="src" href="https://x.com/benln/status/2122338239176671638" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Ben Lang</span> <span class="handle">@benln</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-16 22:37">2026-11-16 22:37 北京时间</time></span>
+  <span class="also-note">try asking your bot to enable this</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2112252507762368684" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-20 02:40">2026-10-20 02:40 北京时间</time></span>
+  <span class="also-note">设为 iPhone 动作按钮，按下即可与 Bot 通话</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2125648645072752656" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-26 01:51">2026-11-26 01:51 北京时间</time></span>
+  <span class="also-note">Set the button to a Grok Bot shortcut, hold it down, and you&#x27;re on a voice call with your bot</span>
+</a></li></ul></div>
+</article><article class="card" id="meetings-calls" data-cat="tools" data-author="poteto" data-authors="bot mattyp poteto" data-haystack="请它进会做记录；打电话时可以代拨、听电话树并转接给你 官方说 grok bot 可以加入会议：提问、分配工作，或跟踪团队决定。lauren 补充了两个动机：让它自己采集上下文，从而变聪明；或者你要登机、没有星链时，仍可让它代为出席并做笔记。起步方式很简单——直接问你的机器人。打电话方面，官方先宣布它可以代打电话，后来又能使用你自己的号码。matt 的技巧更细：它不仅能打出电话，还能在电话树里导航、做实时转写，并在接到真人后把通话转给你，同时你仍可旁听。 bring your bot to meetings!
+
+it’s a great way to let them gather their own context, making your bots smarter. or if you’re about to board your flight without starlink, your bot can still attend on your behalf and take notes
+
+to get started, just ask your bot! 带机器人去开会。这能让它们自己采集上下文、变得更聪明；你要登机又没有星链时，它也可以代为出席并做笔记。直接问你的机器人就能开始。 meetings-calls lauren tan poteto grok bot / spacexsi grok bot bot grok bot can now join meetings. https://x.com/bot/status/2121320089920430181 grok bot bot grok bot can now make phone calls. https://x.com/bot/status/2118043939592942052 grok bot bot grok bot can now make calls from your own phone number. https://x.com/bot/status/2128928386970255681 matt palmer mattyp navigating phone trees, live transcripts, and handing calls off… get a human, then send the call your way https://x.com/mattyp/status/2126741820826882052 https://x.com/poteto/status/2121323671587606654">
+  <h3>请它进会做记录；打电话时可以代拨、听电话树并转接给你</h3>
+  <p class="expl">官方说 Grok Bot 可以加入会议：提问、分配工作，或跟踪团队决定。Lauren 补充了两个动机：让它自己采集上下文，从而变聪明；或者你要登机、没有星链时，仍可让它代为出席并做笔记。起步方式很简单——直接问你的机器人。打电话方面，官方先宣布它可以代打电话，后来又能使用你自己的号码。Matt 的技巧更细：它不仅能打出电话，还能在电话树里导航、做实时转写，并在接到真人后把通话转给你，同时你仍可旁听。</p>
+  <blockquote>
+    <p>bring your bot to meetings!<br>
+<br><br>
+it’s a great way to let them gather their own context, making your bots smarter. or if you’re about to board your flight without Starlink, your bot can still attend on your behalf and take notes<br>
+<br><br>
+to get started, just ask your bot!</p>
+    <p class="gloss">带机器人去开会。这能让它们自己采集上下文、变得更聪明；你要登机又没有星链时，它也可以代为出席并做笔记。直接问你的机器人就能开始。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2121323671587606654" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-14 03:25">2026-11-14 03:25 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/bot/status/2121320089920430181" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-14 03:11">2026-11-14 03:11 北京时间</time></span>
+  <span class="also-note">Grok Bot can now join meetings.</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2118043939592942052" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-05 02:13">2026-11-05 02:13 北京时间</time></span>
+  <span class="also-note">Grok Bot can now make phone calls.</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2128928386970255681" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-12-05 03:04">2026-12-05 03:04 北京时间</time></span>
+  <span class="also-note">Grok Bot can now make calls from your own phone number.</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2126741820826882052" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-29 02:15">2026-11-29 02:15 北京时间</time></span>
+  <span class="also-note">navigating phone trees, live transcripts, and handing calls off… get a human, then send the call your way</span>
+</a></li></ul></div>
+</article><article class="card" id="bot-computer-network" data-cat="tools" data-author="bot" data-authors="bot mattyp poteto" data-haystack="让它登录自己的电脑、内网和你日常的软件栈 grok bot 在自己的电脑上工作，也能通过 tailscale 加入你的个人或公司 tailnet，以访问私有 mcp、内部工具和网上应用。matt 区分了产品分工：日常任务用 grok bot，写代码用 grok build；二者有原生连接器，可以用 bot 在 build 里跑工作流并选择模型。同一账号下，也可以直接从 bot 给 cursor 发消息。短指南里还有一条很具体的行动：凡是你仍在手工做、或必须来回复制粘贴给机器人的步骤，都问问它能否改由它来做。 grok bot can now join your personal or company tailnets on tailscale.
+
+use it to securely reach private mcp servers, internal tools, and apps on your network. grok bot 现在可以加入你个人或公司的 tailscale tailnet，安全地访问私有 mcp、内部工具和网络上的应用。 bot-computer-network grok bot bot 官方产品账号 matt palmer mattyp i recommend grok bot for every day task and grok build for coding… native connector https://x.com/mattyp/status/2128142591699058700 matt palmer mattyp 同一账号下应能直接从 bot 给 cursor 发消息 https://x.com/mattyp/status/2127403449226813868 lauren tan poteto 手工或复制粘贴的步骤，问它能否改由它来做 https://x.com/poteto/status/2116576229319233596 grok bot bot ios 可连接 apple health，追踪训练并回答健康问题 https://x.com/bot/status/2128962106926243931 https://x.com/bot/status/2120279511707386263">
+  <h3>让它登录自己的电脑、内网和你日常的软件栈</h3>
+  <p class="expl">Grok Bot 在自己的电脑上工作，也能通过 Tailscale 加入你的个人或公司 tailnet，以访问私有 MCP、内部工具和网上应用。Matt 区分了产品分工：日常任务用 Grok Bot，写代码用 Grok Build；二者有原生连接器，可以用 Bot 在 Build 里跑工作流并选择模型。同一账号下，也可以直接从 Bot 给 Cursor 发消息。短指南里还有一条很具体的行动：凡是你仍在手工做、或必须来回复制粘贴给机器人的步骤，都问问它能否改由它来做。</p>
+  <blockquote>
+    <p>Grok Bot can now join your personal or company tailnets on Tailscale.<br>
+<br><br>
+Use it to securely reach private MCP servers, internal tools, and apps on your network.</p>
+    <p class="gloss">Grok Bot 现在可以加入你个人或公司的 Tailscale tailnet，安全地访问私有 MCP、内部工具和网络上的应用。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/bot/status/2120279511707386263" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-11 06:16">2026-11-11 06:16 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/mattyp/status/2128142591699058700" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-02 23:01">2026-12-02 23:01 北京时间</time></span>
+  <span class="also-note">I recommend Grok Bot for every day task and Grok Build for coding… native connector</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2127403449226813868" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-30 22:04">2026-11-30 22:04 北京时间</time></span>
+  <span class="also-note">同一账号下应能直接从 bot 给 Cursor 发消息</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  <span class="also-note">手工或复制粘贴的步骤，问它能否改由它来做</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2128962106926243931" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-12-05 05:18">2026-12-05 05:18 北京时间</time></span>
+  <span class="also-note">iOS 可连接 Apple Health，追踪训练并回答健康问题</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="safety">
+  <header class="cat-head">
+    <h2>审批与安全</h2>
+    <p>发送、购买、删除、发帖放在确认之后；使用草稿卡片。 <span class="cat-count">2 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="draft-then-approve" data-cat="safety" data-author="bot" data-authors="bot mattyp" data-haystack="先起草，经你批准再发送、填写或下单 官方很早就把这条写成产品能力：可以请机器人在发送前为你内联起草消息，等你批准。1password 和保险库是「先批准再填入」；quickbooks 是「起草发票、估价和催款，供你批准」。客服场景里，他们用机器人清掉 204 张工单，仍由一名工程师做批量批准。matt 12 月初的更新视频把 x drafts（x 草稿）单独列了章节，和官方 changelog 里出现的草稿卡片是同一方向：对外发出的内容，先放到确认之后。 you can ask your bot to draft messages inline for you to approve before sending. 你可以请机器人为你内联起草消息，经你批准后再发送。 draft-then-approve grok bot bot 官方产品账号 grok bot bot draft invoices, estimates, and payment reminders for you to approve https://x.com/bot/status/2123840024747946383 grok bot bot approve each fill, and the secrets stay in your password manager https://x.com/bot/status/2100335532597502311 grok bot bot 204 张工单约 10 分钟处理完，由一名工程师批量批准 https://x.com/bot/status/2112645531076096330 matt palmer mattyp 更新视频 1:48 起介绍 x drafts https://x.com/mattyp/status/2128232755452379350 https://x.com/bot/status/2097759948189106686">
+  <h3>先起草，经你批准再发送、填写或下单</h3>
+  <p class="expl">官方很早就把这条写成产品能力：可以请机器人在发送前为你内联起草消息，等你批准。1Password 和保险库是「先批准再填入」；QuickBooks 是「起草发票、估价和催款，供你批准」。客服场景里，他们用机器人清掉 204 张工单，仍由一名工程师做批量批准。Matt 12 月初的更新视频把 X drafts（X 草稿）单独列了章节，和官方 changelog 里出现的草稿卡片是同一方向：对外发出的内容，先放到确认之后。</p>
+  <blockquote>
+    <p>You can ask your Bot to draft messages inline for you to approve before sending.</p>
+    <p class="gloss">你可以请机器人为你内联起草消息，经你批准后再发送。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/bot/status/2097759948189106686" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-10 02:52">2026-09-10 02:52 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/bot/status/2123840024747946383" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-21 02:04">2026-11-21 02:04 北京时间</time></span>
+  <span class="also-note">draft invoices, estimates, and payment reminders for you to approve</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2100335532597502311" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-17 05:26">2026-09-17 05:26 北京时间</time></span>
+  <span class="also-note">approve each fill, and the secrets stay in your password manager</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2112645531076096330" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-21 04:42">2026-10-21 04:42 北京时间</time></span>
+  <span class="also-note">204 张工单约 10 分钟处理完，由一名工程师批量批准</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2128232755452379350" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-03 05:00">2026-12-03 05:00 北京时间</time></span>
+  <span class="also-note">更新视频 1:48 起介绍 X drafts</span>
+</a></li></ul></div>
+</article><article class="card" id="human-approval-sensitive" data-cat="safety" data-author="poteto" data-authors="bot poteto" data-haystack="关键合并与对外动作，仍应留在人这边 lauren 在讨论团队极高的合码速度时补了一句实践上的边界：更多核心包和基础设施设置了 agentic codeowners，这些仍然需要人类批准才能合并。把它和官方的草稿、批准填写放在一起看，态度是一贯的——机器人可以准备好一切，发送、购买、删除、对外发布和关键合并，适合放在确认之后。 more core packages and infra have agentic codeowners set on them so those still require human approval before merging 更多核心包和基础设施设置了 agentic codeowners，这些仍然需要人类批准才能合并。 human-approval-sensitive lauren tan poteto grok bot / spacexsi grok bot bot 发送前的内联草稿批准 https://x.com/bot/status/2097759948189106686 https://x.com/poteto/status/2126387506036040180">
+  <h3>关键合并与对外动作，仍应留在人这边</h3>
+  <p class="expl">Lauren 在讨论团队极高的合码速度时补了一句实践上的边界：更多核心包和基础设施设置了 agentic codeowners，这些仍然需要人类批准才能合并。把它和官方的草稿、批准填写放在一起看，态度是一贯的——机器人可以准备好一切，发送、购买、删除、对外发布和关键合并，适合放在确认之后。</p>
+  <blockquote>
+    <p>more core packages and infra have agentic codeowners set on them so those still require human approval before merging</p>
+    <p class="gloss">更多核心包和基础设施设置了 agentic codeowners，这些仍然需要人类批准才能合并。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2126387506036040180" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-28 02:47">2026-11-28 02:47 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/bot/status/2097759948189106686" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-10 02:52">2026-09-10 02:52 北京时间</time></span>
+  <span class="also-note">发送前的内联草稿批准</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="code">
+  <header class="cat-head">
+    <h2>用代码提效</h2>
+    <p>能写成脚本和确定性检查的，就不要让机器人每一步手作。 <span class="cat-count">3 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="scripts-over-hand" data-cat="code" data-author="poteto" data-authors="poteto" data-haystack="能写成脚本的，就不要让机器人逐步手作 lauren 把节省用量的方法说得很清楚：请机器人写代码来自动化任务。代码比让它亲自做每一步省得多的 token。你可以问它：工作流里哪些部分可以改成脚本和技能，并把脚本存进私有 github 仓库。短指南里「凡是还在复制粘贴的步骤，都问它能否代劳」也指向同一方向——先减少人机之间的手工搬运，再把稳定步骤沉到代码里。 ask your bot to write code for you to automate tasks! code is much more efficient as it doesn’t require as many tokens as the bot doing the task itself. just ask your bot which parts of your workflows could be turned into scripts and skills instead. and tell it to store the scripts in a private github repo 请机器人写代码来自动化。代码比让它亲自做任务省得多的 token。问它工作流里哪些部分可以改成脚本和技能，并把脚本存进私有 github 仓库。 scripts-over-hand lauren tan poteto grok bot / spacexsi lauren tan poteto 手工或复制粘贴的步骤，问它能否改由它来做 https://x.com/poteto/status/2116576229319233596 https://x.com/poteto/status/2116580481236115933">
+  <h3>能写成脚本的，就不要让机器人逐步手作</h3>
+  <p class="expl">Lauren 把节省用量的方法说得很清楚：请机器人写代码来自动化任务。代码比让它亲自做每一步省得多的 token。你可以问它：工作流里哪些部分可以改成脚本和技能，并把脚本存进私有 GitHub 仓库。短指南里「凡是还在复制粘贴的步骤，都问它能否代劳」也指向同一方向——先减少人机之间的手工搬运，再把稳定步骤沉到代码里。</p>
+  <blockquote>
+    <p>ask your bot to write code for you to automate tasks! code is much more efficient as it doesn’t require as many tokens as the bot doing the task itself. just ask your bot which parts of your workflows could be turned into scripts and skills instead. and tell it to store the scripts in a private github repo</p>
+    <p class="gloss">请机器人写代码来自动化。代码比让它亲自做任务省得多的 token。问它工作流里哪些部分可以改成脚本和技能，并把脚本存进私有 GitHub 仓库。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2116580481236115933" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:18">2026-11-01 01:18 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  <span class="also-note">手工或复制粘贴的步骤，问它能否改由它来做</span>
+</a></li></ul></div>
+</article><article class="card" id="deterministic-checks" data-cat="code" data-author="poteto" data-authors="poteto" data-haystack="把检查推到确定性的代码里，长期更省 token 在讨论所谓 “software factory” 时，lauren 画出一个倒金字塔：能上移到确定性（determinism）里的，就不要事事靠 agent 集群。模糊测试、基于属性的测试、形式化与运行时验证、重构、更严格的语言，长期都更省 token、也更可复现。她对用户也说：这些确定性检查短期要花一次 token 来写成 skill，但检查是由代码完成，而不是每次再让 agent 跑一遍。快捷方式是 pstack 的 /correct：让 agent 反思错误，并替你把确定性检查建好。她还分享过一条相关思路：把面向 agent 的说明书里能写成代码、类型、lint 和测试的部分尽量搬走，只保留检查覆盖不了的判断。 in my inverse pyramid i show that you can improve your agent setup dramatically by pushing stuff up into determinism - much more affordable and reproducible than spinning up agent swarms for everything. investing in fuzzing, property based testing, formal and runtime verification, refactoring, using stricter languages, etc saves you tokens in the long run. 在我的倒金字塔里，把事情上移到确定性中，能大幅改进 agent 配置——这比什么都靠 agent 集群更便宜、也可复现。模糊测试、性质测试、形式化与运行时验证、重构和更严格的语言，长期都能省 token。 deterministic-checks lauren tan poteto grok bot / spacexsi lauren tan poteto these deterministic checks actually help you save on tokens in the long run… it&#x27;s a one time token cost to create the skill https://x.com/poteto/status/2119607350453776677 lauren tan poteto /correct skill：让 agent 反思错误并为你建立确定性检查 https://x.com/poteto/status/2123208699309347294 lauren tan poteto 把可执行规则从说明书搬进代码、类型、lint 和测试 https://x.com/poteto/status/2128595523787431957 https://x.com/poteto/status/2118904450106654888">
+  <h3>把检查推到确定性的代码里，长期更省 token</h3>
+  <p class="expl">在讨论所谓 “software factory” 时，Lauren 画出一个倒金字塔：能上移到确定性（determinism）里的，就不要事事靠 agent 集群。模糊测试、基于属性的测试、形式化与运行时验证、重构、更严格的语言，长期都更省 token、也更可复现。她对用户也说：这些确定性检查短期要花一次 token 来写成 skill，但检查是由代码完成，而不是每次再让 agent 跑一遍。快捷方式是 pstack 的 /correct：让 agent 反思错误，并替你把确定性检查建好。她还分享过一条相关思路：把面向 agent 的说明书里能写成代码、类型、lint 和测试的部分尽量搬走，只保留检查覆盖不了的判断。</p>
+  <blockquote>
+    <p>in my inverse pyramid i show that you can improve your agent setup dramatically by pushing stuff up into determinism - much more affordable and reproducible than spinning up agent swarms for everything. investing in fuzzing, property based testing, formal and runtime verification, refactoring, using stricter languages, etc saves you tokens in the long run.</p>
+    <p class="gloss">在我的倒金字塔里，把事情上移到确定性中，能大幅改进 agent 配置——这比什么都靠 agent 集群更便宜、也可复现。模糊测试、性质测试、形式化与运行时验证、重构和更严格的语言，长期都能省 token。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2118904450106654888" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-07 11:12">2026-11-07 11:12 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2119607350453776677" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-09 09:45">2026-11-09 09:45 北京时间</time></span>
+  <span class="also-note">these deterministic checks actually help you save on tokens in the long run… it&#x27;s a one time token cost to create the skill</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2123208699309347294" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 08:16">2026-11-19 08:16 北京时间</time></span>
+  <span class="also-note">/correct skill：让 agent 反思错误并为你建立确定性检查</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2128595523787431957" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-04 05:01">2026-12-04 05:01 北京时间</time></span>
+  <span class="also-note">把可执行规则从说明书搬进代码、类型、lint 和测试</span>
+</a></li></ul></div>
+</article><article class="card" id="slack-bots-routines" data-cat="code" data-author="poteto" data-authors="poteto" data-haystack="用带 routines 的 slack 机器人，替换手工编排的自动化 有人问她除了 cursor 之外还用什么来编排。lauren 的回答很短，却是一条工作方式：就是 grok bot 和 cursor projects；以前有更多 cursor automations，后来她换成了在 slack 里带 routines 的机器人，做定时或触发任务。结合她在别处说的「不是无人工的黑暗工厂」，意思是：把稳定、可调度的工作交给带触发器的机器人，而不是把编排一直留在手工侧。 just grok bot and cursor projects. used to have more cursor automations but i replaced them with bots in slack that have routines 就是 grok bot 和 cursor projects。以前有更多 cursor 自动化，后来我换成了在 slack 里带 routines 的机器人。 slack-bots-routines lauren tan poteto grok bot / spacexsi lauren tan poteto we do make use of some automations (eg grok bots in slack that do scheduled or triggered tasks) https://x.com/poteto/status/2118904450106654888 https://x.com/poteto/status/2118848201323368645">
+  <h3>用带 Routines 的 Slack 机器人，替换手工编排的自动化</h3>
+  <p class="expl">有人问她除了 Cursor 之外还用什么来编排。Lauren 的回答很短，却是一条工作方式：就是 Grok Bot 和 Cursor Projects；以前有更多 Cursor automations，后来她换成了在 Slack 里带 routines 的机器人，做定时或触发任务。结合她在别处说的「不是无人工的黑暗工厂」，意思是：把稳定、可调度的工作交给带触发器的机器人，而不是把编排一直留在手工侧。</p>
+  <blockquote>
+    <p>just grok bot and cursor projects. used to have more cursor automations but i replaced them with bots in slack that have routines</p>
+    <p class="gloss">就是 Grok Bot 和 Cursor Projects。以前有更多 Cursor 自动化，后来我换成了在 Slack 里带 routines 的机器人。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2118848201323368645" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-07 07:29">2026-11-07 07:29 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2118904450106654888" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-07 11:12">2026-11-07 11:12 北京时间</time></span>
+  <span class="also-note">we do make use of some automations (eg grok bots in slack that do scheduled or triggered tasks)</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="feedback">
+  <header class="cat-head">
+    <h2>反馈与迭代</h2>
+    <p>把结果数据交给它，它才能自己改进。 <span class="cat-count">3 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="outcome-data" data-cat="feedback" data-author="poteto" data-authors="poteto" data-haystack="把结果数据交给它，并尽量让它自己去取反馈 长文把「反馈」写成自动化能成立的条件。机器人开始执行工作流之后，要给它反馈才能改进；最好的办法是给它获取反馈所需的应用和工具，让它自己去看结果，而不是每次等你转述。例如管理预约的机器人，可以监测邮件、社交或点评网站上的客户意见，再主动提出改进。关键课是：你能提供的数据越多，它越能帮上忙。若业务里还缺少记录，也可以请它先做工具来采集这些数据。 once your bot is performing the workflow, it’s important to give it feedback so it can improve. the best way to do it is to equip your bot with the apps and tools it needs to get that feedback for itself. the way i approach this is to think about what i would do if it was me doing the task and i wanted to self improve. 机器人开始执行工作流后，要给它反馈它才能改进。最好的办法是给它获取反馈所需的应用和工具，让它自己去取。你可以想：如果是我自己做这件事并想进步，我会怎么做。 outcome-data lauren tan poteto grok bot / spacexsi lauren tan poteto 发布长文的主帖 https://x.com/poteto/status/2123159537016533493 https://x.com/i/article/2122921713864171520">
+  <h3>把结果数据交给它，并尽量让它自己去取反馈</h3>
+  <p class="expl">长文把「反馈」写成自动化能成立的条件。机器人开始执行工作流之后，要给它反馈才能改进；最好的办法是给它获取反馈所需的应用和工具，让它自己去看结果，而不是每次等你转述。例如管理预约的机器人，可以监测邮件、社交或点评网站上的客户意见，再主动提出改进。关键课是：你能提供的数据越多，它越能帮上忙。若业务里还缺少记录，也可以请它先做工具来采集这些数据。</p>
+  <blockquote>
+    <p>Once your bot is performing the workflow, it’s important to give it feedback so it can improve. The best way to do it is to equip your bot with the apps and tools it needs to get that feedback for itself. The way I approach this is to think about what I would do if it was me doing the task and I wanted to self improve.</p>
+    <p class="gloss">机器人开始执行工作流后，要给它反馈它才能改进。最好的办法是给它获取反馈所需的应用和工具，让它自己去取。你可以想：如果是我自己做这件事并想进步，我会怎么做。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/i/article/2122921713864171520" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  <span class="also-note">发布长文的主帖</span>
+</a></li></ul></div>
+</article><article class="card" id="consistent-ids" data-cat="feedback" data-author="poteto" data-authors="poteto" data-haystack="在各个工具里使用一致的唯一 id，好让它交叉对照 lauren 在长文里写了一条很具体、也很容易被忽略的数据纪律：如果跨多个来源都有同一个身份标识——客户 id、邮箱、订单号、零件号、条码、员工号——机器人就能把数据交叉对照，真正理解发生了什么。你在多个应用里使用独特且一致的 id，是它能把世界拼起来的前提。 bots can also cross reference data across multiple sources if you have something like an id - some kind of number or unique text like an email address that gives that data an identity. … if you use multiple apps and services, having unique and consistent ids across all these tools will help you bring that data together so bot can fully understand what’s going on. 如果有一个能标识数据身份的 id（数字或邮箱这类唯一文本），机器人就能跨来源交叉对照。你在多个应用里使用独特且一致的 id，它才能把数据拼在一起、真正理解情况。 consistent-ids lauren tan poteto grok bot / spacexsi https://x.com/i/article/2122921713864171520">
+  <h3>在各个工具里使用一致的唯一 ID，好让它交叉对照</h3>
+  <p class="expl">Lauren 在长文里写了一条很具体、也很容易被忽略的数据纪律：如果跨多个来源都有同一个身份标识——客户 ID、邮箱、订单号、零件号、条码、员工号——机器人就能把数据交叉对照，真正理解发生了什么。你在多个应用里使用独特且一致的 ID，是它能把世界拼起来的前提。</p>
+  <blockquote>
+    <p>Bots can also cross reference data across multiple sources if you have something like an ID - some kind of number or unique text like an email address that gives that data an identity. … If you use multiple apps and services, having unique and consistent IDs across all these tools will help you bring that data together so bot can fully understand what’s going on.</p>
+    <p class="gloss">如果有一个能标识数据身份的 ID（数字或邮箱这类唯一文本），机器人就能跨来源交叉对照。你在多个应用里使用独特且一致的 ID，它才能把数据拼在一起、真正理解情况。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/i/article/2122921713864171520" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 05:00">2026-11-19 05:00 北京时间</time></span>
+  
+</a>
+  </footer>
+  
+</article><article class="card" id="dont-repeat-mistakes" data-cat="feedback" data-author="poteto" data-authors="poteto" data-haystack="从每次失误里改进工作流，避免机器人重犯 lauren 谈团队自身的工程节奏时，把学习循环也写进了用法：他们会犯错，但目标是从每次事件中学习，并改进工作流，好让机器人不再犯同样的错误。对个人使用者，这意味着：出错之后不要只口头纠正一次，而要把纠正写成技能、检查或流程。她在另一条回复里还提到，若某项技能只是在更新过时内容，可以直接跑；否则她会先让它做一次评估（eval）。 it isn’t perfect of course and we do make mistakes, but we aim to learn from each occurrence and improve our workflows so our bots don’t make the same mistake twice. 当然并不完美，我们也会犯错；但我们希望从每次事件中学习并改进工作流，好让机器人不再犯同样的错误。 dont-repeat-mistakes lauren tan poteto grok bot / spacexsi lauren tan poteto if it’s updating something that’s stale it’s fine, otherwise i will make it run an eval first https://x.com/poteto/status/2126374995098288438 lauren tan poteto /correct：反思错误并建立确定性检查 https://x.com/poteto/status/2123208699309347294 https://x.com/poteto/status/2115133011352240581">
+  <h3>从每次失误里改进工作流，避免机器人重犯</h3>
+  <p class="expl">Lauren 谈团队自身的工程节奏时，把学习循环也写进了用法：他们会犯错，但目标是从每次事件中学习，并改进工作流，好让机器人不再犯同样的错误。对个人使用者，这意味着：出错之后不要只口头纠正一次，而要把纠正写成技能、检查或流程。她在另一条回复里还提到，若某项技能只是在更新过时内容，可以直接跑；否则她会先让它做一次评估（eval）。</p>
+  <blockquote>
+    <p>it isn’t perfect of course and we do make mistakes, but we aim to learn from each occurrence and improve our workflows so our bots don’t make the same mistake twice.</p>
+    <p class="gloss">当然并不完美，我们也会犯错；但我们希望从每次事件中学习并改进工作流，好让机器人不再犯同样的错误。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2115133011352240581" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-10-28 01:26">2026-10-28 01:26 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2126374995098288438" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-28 01:57">2026-11-28 01:57 北京时间</time></span>
+  <span class="also-note">if it’s updating something that’s stale it’s fine, otherwise i will make it run an eval first</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2123208699309347294" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-19 08:16">2026-11-19 08:16 北京时间</time></span>
+  <span class="also-note">/correct：反思错误并建立确定性检查</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="xcollab">
+  <header class="cat-head">
+    <h2>在 X 上协作</h2>
+    <p>标记 @bot、草稿帖、官方真正说过的 X 工作流。 <span class="cat-count">2 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="tag-bot-read-post" data-cat="xcollab" data-author="poteto" data-authors="bot poteto" data-haystack="在帖子下标记 @bot，请它读帖并带你做 这是官方团队反复示范的 x 工作流。lauren 的短指南一开头就写：请 @bot 读这篇帖，帮你改进你的团队。看到官方的 data bot 案例后，她又说：若你想给自己搭一个类似的数据机器人，就标记 @bot，请它读那篇官方帖并逐步指导你。要注意：官方产品账号是 @bot，不是 @grokbot；@grok 是聊天机器人账号，它的回复不应单独当成官方玩法，除非官方团队账号说过同样的话。 hire grok bot! if you want to setup a data bot like this for yourself, tag @bot and ask it to read the post and guide you through it 去用 grok bot。若你想给自己搭一个这样的数据机器人，就标记 @bot，请它读这篇帖并带你做。 tag-bot-read-post lauren tan poteto grok bot / spacexsi lauren tan poteto ask @bot to read this post and help you improve your team https://x.com/poteto/status/2116576229319233596 grok bot bot 被她引用、请 @bot 带读的官方 data bot 帖 https://x.com/bot/status/2117349540168876334 https://x.com/poteto/status/2117366076342460440">
+  <h3>在帖子下标记 @bot，请它读帖并带你做</h3>
+  <p class="expl">这是官方团队反复示范的 X 工作流。Lauren 的短指南一开头就写：请 @bot 读这篇帖，帮你改进你的团队。看到官方的 Data Bot 案例后，她又说：若你想给自己搭一个类似的数据机器人，就标记 @bot，请它读那篇官方帖并逐步指导你。要注意：官方产品账号是 @bot，不是 @GrokBot；@grok 是聊天机器人账号，它的回复不应单独当成官方玩法，除非官方团队账号说过同样的话。</p>
+  <blockquote>
+    <p>hire grok bot! if you want to setup a data bot like this for yourself, tag @bot and ask it to read the post and guide you through it</p>
+    <p class="gloss">去用 Grok Bot。若你想给自己搭一个这样的数据机器人，就标记 @bot，请它读这篇帖并带你做。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2117366076342460440" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-03 05:19">2026-11-03 05:19 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-01 01:01">2026-11-01 01:01 北京时间</time></span>
+  <span class="also-note">ask @bot to read this post and help you improve your team</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2117349540168876334" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-03 04:14">2026-11-03 04:14 北京时间</time></span>
+  <span class="also-note">被她引用、请 @bot 带读的官方 Data Bot 帖</span>
+</a></li></ul></div>
+</article><article class="card" id="x-native-search-drafts" data-cat="xcollab" data-author="bot" data-authors="bot mattyp roshan_s" data-haystack="在 x 上搜索、监控，以及用草稿卡片发帖 官方宣布 grok bot 可以搜索、阅读和监控 x。roshan 补充了一句很实用的话：不必再申请 api key 或单独接连接器，直接告诉你的 grok bot 去搜索或使用 x 即可。matt 在 8 月的入门视频里，把「x 关注者同步到 notion」作为第一条示范工作流；12 月的更新视频又把 x drafts 列为专门章节——发帖前先出草稿、再由你确认。这与「先批准再发送」是同一类协作方式。 grok bot can now search, read, and monitor x. grok bot 现在可以搜索、阅读和监控 x。 x-native-search-drafts grok bot bot 官方产品账号 roshan sadanani roshan_s batteries-included support for x, no api key or connector required https://x.com/roshan_s/status/2107951153292140987 roshan sadanani roshan_s just tell your grok bot to search or use x and it will do it https://x.com/roshan_s/status/2107957257652895819 matt palmer mattyp 入门视频 16:06：workflow 1: x followers to notion https://x.com/mattyp/status/2092286281266962681 matt palmer mattyp 更新视频 1:48：x drafts https://x.com/mattyp/status/2128232755452379350 https://x.com/bot/status/2107949161878606089">
+  <h3>在 X 上搜索、监控，以及用草稿卡片发帖</h3>
+  <p class="expl">官方宣布 Grok Bot 可以搜索、阅读和监控 X。Roshan 补充了一句很实用的话：不必再申请 API key 或单独接连接器，直接告诉你的 Grok Bot 去搜索或使用 X 即可。Matt 在 8 月的入门视频里，把「X 关注者同步到 Notion」作为第一条示范工作流；12 月的更新视频又把 X drafts 列为专门章节——发帖前先出草稿、再由你确认。这与「先批准再发送」是同一类协作方式。</p>
+  <blockquote>
+    <p>Grok Bot can now search, read, and monitor X.</p>
+    <p class="gloss">Grok Bot 现在可以搜索、阅读和监控 X。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/bot/status/2107949161878606089" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-08 05:40">2026-10-08 05:40 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/roshan_s/status/2107951153292140987" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-10-08 05:48">2026-10-08 05:48 北京时间</time></span>
+  <span class="also-note">batteries-included support for X, no API key or connector required</span>
+</a></li>
+<li><a class="src" href="https://x.com/roshan_s/status/2107957257652895819" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-10-08 06:12">2026-10-08 06:12 北京时间</time></span>
+  <span class="also-note">just tell your grok bot to search or use X and it will do it</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2092286281266962681" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-08-26 00:21">2026-08-26 00:21 北京时间</time></span>
+  <span class="also-note">入门视频 16:06：Workflow 1: X followers to Notion</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2128232755452379350" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-03 05:00">2026-12-03 05:00 北京时间</time></span>
+  <span class="also-note">更新视频 1:48：X drafts</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section><section class="cat" id="other">
+  <header class="cat-head">
+    <h2>其他实用玩法</h2>
+    <p>产品技巧、讲座与工作坊、不好归入上面各类的官方提示。 <span class="cat-count">6 则</span></p>
+  </header>
+  <div class="cards">
+    <article class="card" id="internal-ops-examples" data-cat="other" data-author="bot" data-authors="bot" data-haystack="官方用自己的客服、销售和运营当样板 除了 data bot 和会计团队，官方还讲过把客服重建在 grok bot 上：自主回复、处理工单、管理队列；以及在一次事故中约 10 分钟清理 204 张相关工单，由一名工程师批量批准。这些不是「你可以假装有一家大公司」的营销空话，而是他们把自己的操作方式公开出来当样板：共享机器人、批量批准、用机器人扩规模而不是先加人。 we use grok bot to spot incidents in our support queue and quickly respond to every associated ticket.
+
+in one incident, it cleared 204 tickets in about 10 minutes, with one engineer approving the batch. 我们用 grok bot 发现客服队列里的事故，并迅速回应相关工单。有一次，它在约 10 分钟内清理了 204 张工单，由一名工程师做批量批准。 internal-ops-examples grok bot bot 官方产品账号 grok bot bot we rebuilt customer support around grok bot to scale our operations without adding headcount. https://x.com/bot/status/2102460785649959362 https://x.com/bot/status/2112645531076096330">
+  <h3>官方用自己的客服、销售和运营当样板</h3>
+  <p class="expl">除了 Data Bot 和会计团队，官方还讲过把客服重建在 Grok Bot 上：自主回复、处理工单、管理队列；以及在一次事故中约 10 分钟清理 204 张相关工单，由一名工程师批量批准。这些不是「你可以假装有一家大公司」的营销空话，而是他们把自己的操作方式公开出来当样板：共享机器人、批量批准、用机器人扩规模而不是先加人。</p>
+  <blockquote>
+    <p>We use Grok Bot to spot incidents in our support queue and quickly respond to every associated ticket.<br>
+<br><br>
+In one incident, it cleared 204 tickets in about 10 minutes, with one engineer approving the batch.</p>
+    <p class="gloss">我们用 Grok Bot 发现客服队列里的事故，并迅速回应相关工单。有一次，它在约 10 分钟内清理了 204 张工单，由一名工程师做批量批准。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/bot/status/2112645531076096330" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-21 04:42">2026-10-21 04:42 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/bot/status/2102460785649959362" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-23 02:11">2026-09-23 02:11 北京时间</time></span>
+  <span class="also-note">We rebuilt customer support around Grok Bot to scale our operations without adding headcount.</span>
+</a></li></ul></div>
+</article><article class="card" id="pages-dashboards-shopping" data-cat="other" data-author="bot" data-authors="bot elonmusk roshan_s" data-haystack="在对话里做报告与看板；也可让它比价、订票和购物 官方宣布机器人可以在对话里生成报告、备忘和看板，并一起编辑或让它保持更新。roshan 补充：每日产品看板、个人财务指标、prd、调研摘要等都可以做在 grok bot 里。另一侧是生活与采购：购物体验、跟踪订单、查询并核实优惠；预订机票、酒店和租车；elon 也说过它擅长在网上找优惠。这些是产品能力，用法则是：把清单或目标交给它，让它比较、起草，并把对外支付放在你的确认之后。 grok bot can now build reports, memos, and dashboards.
+
+ask bot for a page, then edit it together or have bot keep it up to date. grok bot 现在可以生成报告、备忘和看板。向它要一页内容，然后一起编辑，或让它保持更新。 pages-dashboards-shopping grok bot bot 官方产品账号 roshan sadanani roshan_s 日常看板、财务指标、prd、调研报告等都可以做在 bot 里 https://x.com/roshan_s/status/2113041001552195983 grok bot bot 购物：找优惠、比较商品、跟踪订单 https://x.com/bot/status/2117736249444507834 grok bot bot 可预订机票、酒店和租车 https://x.com/bot/status/2123121401762918718 elon musk elonmusk grok bot can research the best black friday deals for you and confirm they’re authentic https://x.com/elonmusk/status/2125464682580623467 https://x.com/bot/status/2112992872857252082">
+  <h3>在对话里做报告与看板；也可让它比价、订票和购物</h3>
+  <p class="expl">官方宣布机器人可以在对话里生成报告、备忘和看板，并一起编辑或让它保持更新。Roshan 补充：每日产品看板、个人财务指标、PRD、调研摘要等都可以做在 Grok Bot 里。另一侧是生活与采购：购物体验、跟踪订单、查询并核实优惠；预订机票、酒店和租车；Elon 也说过它擅长在网上找优惠。这些是产品能力，用法则是：把清单或目标交给它，让它比较、起草，并把对外支付放在你的确认之后。</p>
+  <blockquote>
+    <p>Grok Bot can now build reports, memos, and dashboards.<br>
+<br><br>
+Ask Bot for a page, then edit it together or have Bot keep it up to date.</p>
+    <p class="gloss">Grok Bot 现在可以生成报告、备忘和看板。向它要一页内容，然后一起编辑，或让它保持更新。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/bot/status/2112992872857252082" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-10-22 03:42">2026-10-22 03:42 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/roshan_s/status/2113041001552195983" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-10-22 06:53">2026-10-22 06:53 北京时间</time></span>
+  <span class="also-note">日常看板、财务指标、PRD、调研报告等都可以做在 Bot 里</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2117736249444507834" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-04 05:50">2026-11-04 05:50 北京时间</time></span>
+  <span class="also-note">购物：找优惠、比较商品、跟踪订单</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2123121401762918718" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-11-19 02:29">2026-11-19 02:29 北京时间</time></span>
+  <span class="also-note">可预订机票、酒店和租车</span>
+</a></li>
+<li><a class="src" href="https://x.com/elonmusk/status/2125464682580623467" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-25 13:40">2026-11-25 13:40 北京时间</time></span>
+  <span class="also-note">Grok Bot can research the best Black Friday deals for you and confirm they’re authentic</span>
+</a></li></ul></div>
+</article><article class="card" id="keyboard-shortcuts" data-cat="other" data-author="benln" data-authors="benln" data-haystack="用快捷键在机器人和界面之间跳转 ben 写过一条很小但具体的桌面技巧：按 ⌘/ 或 ctrl+/ 可查看全部键盘快捷键，尤其适合在多个机器人之间跳转。官方也做过界面与卡片的改版说明；对每天都在桌面里切换机器人的人，先把快捷键看一遍，往往比再加一个机器人更有用。 grok bot tip: press ⌘/ or ctrl+/ to see every keyboard shortcut
+
+particularly useful to jump between bots 提示：按 ⌘/ 或 ctrl+/ 可查看全部键盘快捷键，在多个机器人之间跳转时尤其有用。 keyboard-shortcuts ben lang benln building @spacexsi https://x.com/benln/status/2124876670830260237">
+  <h3>用快捷键在机器人和界面之间跳转</h3>
+  <p class="expl">Ben 写过一条很小但具体的桌面技巧：按 ⌘/ 或 Ctrl+/ 可查看全部键盘快捷键，尤其适合在多个机器人之间跳转。官方也做过界面与卡片的改版说明；对每天都在桌面里切换机器人的人，先把快捷键看一遍，往往比再加一个机器人更有用。</p>
+  <blockquote>
+    <p>Grok Bot tip: press ⌘/ or Ctrl+/ to see every keyboard shortcut<br>
+<br><br>
+Particularly useful to jump between Bots</p>
+    <p class="gloss">提示：按 ⌘/ 或 Ctrl+/ 可查看全部键盘快捷键，在多个机器人之间跳转时尤其有用。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/benln/status/2124876670830260237" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Ben Lang</span> <span class="handle">@benln</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-23 22:44">2026-11-23 22:44 北京时间</time></span>
+  
+</a>
+  </footer>
+  
+</article><article class="card" id="multiplayer-projects" data-cat="other" data-author="poteto" data-authors="poteto" data-haystack="请它为你创建并管理项目；也可以多人一起改 lauren 在「multiplayer is here」这条里顺手写了一句玩法：grok bot 可以替你创建并管理 projects，直接问它就行。她后来说团队用同一套客户端框架重写 cursor / grok build 时，也是先在 projects 里拉起一组 agent，再靠多人 projects 把产品打磨到可发布。对使用者，可记的是：项目本身也可以交给机器人去开、去管，而不必先自己把任务管理系统搭好。 multiplayer is here
+
+ps did you know grok bot can make and manage projects for you? just ask it to! 多人协作来了。对了，grok bot 可以替你创建并管理项目，直接请它做就行。 multiplayer-projects lauren tan poteto grok bot / spacexsi https://x.com/poteto/status/2120313779691168082">
+  <h3>请它为你创建并管理项目；也可以多人一起改</h3>
+  <p class="expl">Lauren 在「multiplayer is here」这条里顺手写了一句玩法：Grok Bot 可以替你创建并管理 projects，直接问它就行。她后来说团队用同一套客户端框架重写 Cursor / Grok Build 时，也是先在 Projects 里拉起一组 agent，再靠多人 Projects 把产品打磨到可发布。对使用者，可记的是：项目本身也可以交给机器人去开、去管，而不必先自己把任务管理系统搭好。</p>
+  <blockquote>
+    <p>multiplayer is here<br>
+<br><br>
+ps did you know grok bot can make and manage projects for you? just ask it to!</p>
+    <p class="gloss">多人协作来了。对了，Grok Bot 可以替你创建并管理项目，直接请它做就行。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/poteto/status/2120313779691168082" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-11 08:32">2026-11-11 08:32 北京时间</time></span>
+  
+</a>
+  </footer>
+  
+</article><article class="card" id="talks-and-workshops" data-cat="other" data-author="mattyp" data-authors="bot mattyp poteto roshan_s" data-haystack="入门视频、更新解说、讲座与公开工作坊 团队把不少「怎么用」放在视频和直播里，而不是只写短帖。matt 在 8 月发布过 getting started：机器人解剖、三种运行方式、多机器人串联，以及 x 到 notion、个人软件、和 cursor 一起写代码、搜索等示范。他之后还有 grok bot 1.0 / 近期更新的解说视频，以及一次周五问答直播。roshan 在 9 月初做了题为 “grok bot: product best practices” 的直播。lauren 在 ai engineer 的演讲讲的是团队如何在保证质量的前提下快速交付，视频已公开。9 月中旬，官方还直播过三位 spacexai 员工用三天时间从零做一家公司。这些材料值得打开原帖观看；本手册不转写视频里未写成文字的内容。 getting started with grok bot
+
+01:00 what is @bot?
+05:26 anatomy of a bot
+08:49 3 ways to run
+12:04 multi-bot chains
+16:06 workflow 1: x followers to @notion
+20:29 workflow 2: personal software
+23:08 workflow 3: coding with @cursor_ai
+26:44 workflow 4: search
+28:27 recap matt 的入门视频章节：grok bot 是什么、机器人解剖、三种运行方式、多机器人串联，以及四条示范工作流。 talks-and-workshops matt palmer mattyp grok bot 与 grok build / spacexsi matt palmer mattyp what’s new in grok bot（slack、补货与购买、quickbooks、x drafts、vault、会议等） https://x.com/mattyp/status/2128232755452379350 matt palmer mattyp grok bot q&amp;a 直播 https://x.com/mattyp/status/2121439659179848108 roshan sadanani roshan_s grok bot: product best practices 直播 https://x.com/roshan_s/status/2095194553481642420 lauren tan poteto ai engineer 演讲：https://youtu.be/o_zcc6xl12g https://x.com/poteto/status/2121673563489140863 grok bot bot matt、lauren、roshan 用三天时间从零做一家公司，day 1 https://x.com/bot/status/2099890276315848743 https://x.com/mattyp/status/2092286281266962681">
+  <h3>入门视频、更新解说、讲座与公开工作坊</h3>
+  <p class="expl">团队把不少「怎么用」放在视频和直播里，而不是只写短帖。Matt 在 8 月发布过 Getting Started：机器人解剖、三种运行方式、多机器人串联，以及 X 到 Notion、个人软件、和 Cursor 一起写代码、搜索等示范。他之后还有 Grok Bot 1.0 / 近期更新的解说视频，以及一次周五问答直播。Roshan 在 9 月初做了题为 “Grok Bot: Product Best Practices” 的直播。Lauren 在 AI Engineer 的演讲讲的是团队如何在保证质量的前提下快速交付，视频已公开。9 月中旬，官方还直播过三位 SpaceXAI 员工用三天时间从零做一家公司。这些材料值得打开原帖观看；本手册不转写视频里未写成文字的内容。</p>
+  <blockquote>
+    <p>Getting Started with Grok Bot<br>
+<br><br>
+01:00 What is @Bot?<br>
+05:26 Anatomy of a bot<br>
+08:49 3 ways to run<br>
+12:04 Multi-bot chains<br>
+16:06 Workflow 1: X followers to @Notion<br>
+20:29 Workflow 2: Personal software<br>
+23:08 Workflow 3: Coding with @cursor_ai<br>
+26:44 Workflow 4: Search<br>
+28:27 Recap</p>
+    <p class="gloss">Matt 的入门视频章节：Grok Bot 是什么、机器人解剖、三种运行方式、多机器人串联，以及四条示范工作流。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/mattyp/status/2092286281266962681" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-08-26 00:21">2026-08-26 00:21 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/mattyp/status/2128232755452379350" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-03 05:00">2026-12-03 05:00 北京时间</time></span>
+  <span class="also-note">What’s new in Grok Bot（Slack、补货与购买、QuickBooks、X drafts、Vault、会议等）</span>
+</a></li>
+<li><a class="src" href="https://x.com/mattyp/status/2121439659179848108" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-14 11:06">2026-11-14 11:06 北京时间</time></span>
+  <span class="also-note">Grok Bot Q&amp;A 直播</span>
+</a></li>
+<li><a class="src" href="https://x.com/roshan_s/status/2095194553481642420" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-09-03 00:58">2026-09-03 00:58 北京时间</time></span>
+  <span class="also-note">Grok Bot: Product Best Practices 直播</span>
+</a></li>
+<li><a class="src" href="https://x.com/poteto/status/2121673563489140863" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-11-15 02:36">2026-11-15 02:36 北京时间</time></span>
+  <span class="also-note">AI Engineer 演讲：https://youtu.be/O_zcc6Xl12g</span>
+</a></li>
+<li><a class="src" href="https://x.com/bot/status/2099890276315848743" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></span>
+  <span class="src-meta"><span class="kind kind-official">官方 @bot</span> <time datetime="2026-09-15 23:57">2026-09-15 23:57 北京时间</time></span>
+  <span class="also-note">Matt、Lauren、Roshan 用三天时间从零做一家公司，Day 1</span>
+</a></li></ul></div>
+</article><article class="card" id="model-routing" data-cat="other" data-author="elonmusk" data-authors="elonmusk mattyp" data-haystack="让它按任务选择合适的模型 elon 写过一条产品层面的使用说明：每个模型都有长短，grok bot 的目标是为你交给它的任务选用最合适的那个。他点名当时 neon 看起来特别有希望，opus 在多数情况下也很出色。这不是让你自己去当模型路由器，而是：把任务说清楚，让产品去选；若你在 grok build 里跑工作流，matt 也提到可以选用自己的模型。 every model has its strengths and weaknesses. grok @bot aims to use whichever one does the best job for the task you give it!
+
+neon is looking particularly promising, but opus is also excellent in most cases. 每个模型都有长短。grok bot 的目标是为你交给它的任务选用最能胜任的那个。 model-routing elon musk elonmusk 领导层 matt palmer mattyp 用 bot 在 build 里跑工作流时可选用模型 https://x.com/mattyp/status/2128142591699058700 https://x.com/elonmusk/status/2126397498071670827">
+  <h3>让它按任务选择合适的模型</h3>
+  <p class="expl">Elon 写过一条产品层面的使用说明：每个模型都有长短，Grok Bot 的目标是为你交给它的任务选用最合适的那个。他点名当时 Neon 看起来特别有希望，Opus 在多数情况下也很出色。这不是让你自己去当模型路由器，而是：把任务说清楚，让产品去选；若你在 Grok Build 里跑工作流，Matt 也提到可以选用自己的模型。</p>
+  <blockquote>
+    <p>Every model has its strengths and weaknesses. Grok @Bot aims to use whichever one does the best job for the task you give it!<br>
+<br><br>
+Neon is looking particularly promising, but Opus is also excellent in most cases.</p>
+    <p class="gloss">每个模型都有长短。Grok Bot 的目标是为你交给它的任务选用最能胜任的那个。</p>
+  </blockquote>
+  <footer class="card-foot">
+    <a class="src" href="https://x.com/elonmusk/status/2126397498071670827" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></span>
+  <span class="src-meta"><span class="kind kind-leadership">领导层个人账号</span> <time datetime="2026-11-28 03:27">2026-11-28 03:27 北京时间</time></span>
+  
+</a>
+  </footer>
+  <div class="also"><h4>亦见于</h4><ul><li><a class="src" href="https://x.com/mattyp/status/2128142591699058700" target="_blank" rel="noopener noreferrer">
+  <span class="src-who"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></span>
+  <span class="src-meta"><span class="kind kind-employee">团队成员个人账号</span> <time datetime="2026-12-02 23:01">2026-12-02 23:01 北京时间</time></span>
+  <span class="also-note">用 Bot 在 Build 里跑工作流时可选用模型</span>
+</a></li></ul></div>
+</article>
+  </div>
+</section>
+
+    <section id="people">
+      <h2>人物与来源</h2>
+      <p>以下人士因公开资料或官方点名而被纳入。个人账号上的建议仍标明来自个人账号，以免与官方 @bot 公告混为一谈。</p>
+      <ul class="people">
+        <li class="person">
+  <a href="https://x.com/bot" target="_blank" rel="noopener noreferrer"><span class="src-name">Grok Bot</span> <span class="handle">@bot</span></a>
+  <span class="kind kind-official">官方 @bot</span>
+  <p>Grok Bot 官方产品账号。简介写明 “AI teammates that you can give real work to.” 企业认证，归属于 SpaceX Super Intelligence（@SpaceXSI）。官方账号是 @bot，不是 @GrokBot。</p>
+</li><li class="person">
+  <a href="https://x.com/poteto" target="_blank" rel="noopener noreferrer"><span class="src-name">Lauren Tan</span> <span class="handle">@poteto</span></a>
+  <span class="kind kind-employee">团队成员个人账号</span>
+  <p>显示名 lauren。简介为 “Grok @Bot at @SpaceXSI”，资料带有 SpaceX Super Intelligence 归属徽章。本手册里实践密度最高的官方从业者。</p>
+</li><li class="person">
+  <a href="https://x.com/mattyp" target="_blank" rel="noopener noreferrer"><span class="src-name">Matt Palmer</span> <span class="handle">@mattyp</span></a>
+  <span class="kind kind-employee">团队成员个人账号</span>
+  <p>显示名 matt palmer。简介为 “@build &amp; @bot at @spacexsi”，带有 SpaceXSI 归属徽章。官方 @bot 曾在 2026 年 9 月的三日创业直播里点名他是 SpaceXAI 员工。</p>
+</li><li class="person">
+  <a href="https://x.com/roshan_s" target="_blank" rel="noopener noreferrer"><span class="src-name">Roshan Sadanani</span> <span class="handle">@roshan_s</span></a>
+  <span class="kind kind-employee">团队成员个人账号</span>
+  <p>简介写明 “Building @SpaceXSI”。官方 @bot 在三日创业直播中将他与 Lauren、Matt 一并称为 SpaceXAI employees。</p>
+</li><li class="person">
+  <a href="https://x.com/benln" target="_blank" rel="noopener noreferrer"><span class="src-name">Ben Lang</span> <span class="handle">@benln</span></a>
+  <span class="kind kind-employee">团队成员个人账号</span>
+  <p>简介为 “Building @SpaceXSI, via Cursor team”。他以 “Grok Bot team shipped…” 发布产品更新，Lauren 与 Elon 都转发过这类帖子。本手册将他视为团队成员。</p>
+</li><li class="person">
+  <a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer"><span class="src-name">Elon Musk</span> <span class="handle">@elonmusk</span></a>
+  <span class="kind kind-leadership">领导层个人账号</span>
+  <p>xAI / SpaceX 相关领导层。只收录他本人明确写出的 Grok Bot 使用方法，不收录纯宣传转发。</p>
+</li>
+      </ul>
+      <h3>本手册引用的帖子与长文</h3>
+      <ul class="src-list">
+        <li><time>2026-12-05 05:18</time> <a href="https://x.com/bot/status/2128962106926243931" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — iOS 可连接 Apple Health，追踪训练并回答健康问题</li><li><time>2026-12-05 03:04</time> <a href="https://x.com/bot/status/2128928386970255681" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Grok Bot can now make calls from your own phone number.</li><li><time>2026-12-04 05:01</time> <a href="https://x.com/poteto/status/2128595523787431957" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — 把可执行规则从说明书搬进代码、类型、lint 和测试</li><li><time>2026-12-03 21:55</time> <a href="https://x.com/benln/status/2128488290630193591" target="_blank" rel="noopener noreferrer">Ben Lang @benln</a> — Tip to save on Grok Bot usage: Tell your primary @bot to switch all your Bots&#x27; routines to this</li><li><time>2026-12-03 05:00</time> <a href="https://x.com/mattyp/status/2128232755452379350" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a> — What’s new in Grok Bot（Slack、补货与购买、QuickBooks、X drafts、Vault、会议等）</li><li><time>2026-12-03 03:23</time> <a href="https://x.com/poteto/status/2128208354845581697" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — you can run your entire business with grok @bot</li><li><time>2026-12-03 03:18</time> <a href="https://x.com/bot/status/2128207130079658268" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 连接器可让小企业端到端跑记账、门店、销售和营销</li><li><time>2026-12-02 23:01</time> <a href="https://x.com/mattyp/status/2128142591699058700" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a> — 用 Bot 在 Build 里跑工作流时可选用模型</li><li><time>2026-12-02 22:29</time> <a href="https://x.com/benln/status/2128134475250827449" target="_blank" rel="noopener noreferrer">Ben Lang @benln</a></li><li><time>2026-12-02 05:23</time> <a href="https://x.com/mattyp/status/2127876249452511497" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a> — this is great, because it means bot uses fewer tokens checking for things</li><li><time>2026-12-02 02:07</time> <a href="https://x.com/poteto/status/2127826975704088770" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — ask your bot to convert your routines to event based ones so it only wakes when it needs to</li><li><time>2026-12-02 02:01</time> <a href="https://x.com/bot/status/2127825509849743636" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 事件一发生就开始干，而不是按计划去轮询应用</li><li><time>2026-11-30 22:04</time> <a href="https://x.com/mattyp/status/2127403449226813868" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a> — 同一账号下应能直接从 bot 给 Cursor 发消息</li><li><time>2026-11-29 16:59</time> <a href="https://x.com/elonmusk/status/2126964230603612423" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a> — Give Grok @Bot your hardest jobs, as though you had hired an exceptional employee</li><li><time>2026-11-29 02:15</time> <a href="https://x.com/mattyp/status/2126741820826882052" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a> — navigating phone trees, live transcripts, and handing calls off… get a human, then send the call your way</li><li><time>2026-11-28 06:08</time> <a href="https://x.com/elonmusk/status/2126438008748384711" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a> — Give Grok Bot your hardest problems</li><li><time>2026-11-28 05:29</time> <a href="https://x.com/elonmusk/status/2126428324012446090" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a> — The goal with Grok Bots is to enable you to build a whole company!</li><li><time>2026-11-28 04:32</time> <a href="https://x.com/elonmusk/status/2126413886576590925" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a></li><li><time>2026-11-28 03:27</time> <a href="https://x.com/elonmusk/status/2126397498071670827" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a></li><li><time>2026-11-28 02:47</time> <a href="https://x.com/poteto/status/2126387506036040180" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-28 01:57</time> <a href="https://x.com/poteto/status/2126374995098288438" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — if it’s updating something that’s stale it’s fine, otherwise i will make it run an eval first</li><li><time>2026-11-26 01:51</time> <a href="https://x.com/mattyp/status/2125648645072752656" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a> — Set the button to a Grok Bot shortcut, hold it down, and you&#x27;re on a voice call with your bot</li><li><time>2026-11-25 13:40</time> <a href="https://x.com/elonmusk/status/2125464682580623467" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a> — Grok Bot can research the best Black Friday deals for you and confirm they’re authentic</li><li><time>2026-11-23 22:44</time> <a href="https://x.com/benln/status/2124876670830260237" target="_blank" rel="noopener noreferrer">Ben Lang @benln</a></li><li><time>2026-11-21 02:04</time> <a href="https://x.com/bot/status/2123840024747946383" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — draft invoices, estimates, and payment reminders for you to approve</li><li><time>2026-11-20 01:56</time> <a href="https://x.com/elonmusk/status/2123475464043786417" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a> — You can create an entire company made of Grok Bots!</li><li><time>2026-11-19 08:16</time> <a href="https://x.com/poteto/status/2123208699309347294" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — /correct：反思错误并建立确定性检查</li><li><time>2026-11-19 05:10</time> <a href="https://x.com/elonmusk/status/2123161902683746640" target="_blank" rel="noopener noreferrer">Elon Musk @elonmusk</a> — Treat Grok @Bot like a really smart employee</li><li><time>2026-11-19 05:01</time> <a href="https://x.com/poteto/status/2123159763626430464" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — Dr Eggbot v2：重装新模板，并让旧 bot 迁移要保留的内容</li><li><time>2026-11-19 05:00</time> <a href="https://x.com/poteto/status/2123159537016533493" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — 发布长文的主帖</li><li><time>2026-11-19 05:00</time> <a href="https://x.com/i/article/2122921713864171520" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-19 02:29</time> <a href="https://x.com/bot/status/2123121401762918718" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 可预订机票、酒店和租车</li><li><time>2026-11-18 21:58</time> <a href="https://x.com/benln/status/2123053296722067547" target="_blank" rel="noopener noreferrer">Ben Lang @benln</a> — Tell your @bot to go through our recent posts and recommend best practices + ideas for your team</li><li><time>2026-11-18 03:56</time> <a href="https://x.com/poteto/status/2122780927466287345" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — 可请 Eggbot 协助优化用量</li><li><time>2026-11-18 03:30</time> <a href="https://x.com/poteto/status/2122774297840398639" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — the more context you give it through connectors, the more powerful and capable it becomes</li><li><time>2026-11-18 03:18</time> <a href="https://x.com/bot/status/2122771386456551516" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — We onboard, train, and manage them just like human teammates.</li><li><time>2026-11-16 22:37</time> <a href="https://x.com/benln/status/2122338239176671638" target="_blank" rel="noopener noreferrer">Ben Lang @benln</a> — try asking your bot to enable this</li><li><time>2026-11-15 02:36</time> <a href="https://x.com/poteto/status/2121673563489140863" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — AI Engineer 演讲：https://youtu.be/O_zcc6Xl12g</li><li><time>2026-11-14 11:06</time> <a href="https://x.com/mattyp/status/2121439659179848108" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a> — Grok Bot Q&amp;A 直播</li><li><time>2026-11-14 03:25</time> <a href="https://x.com/poteto/status/2121323671587606654" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-14 03:11</time> <a href="https://x.com/bot/status/2121320089920430181" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Grok Bot can now join meetings.</li><li><time>2026-11-13 03:50</time> <a href="https://x.com/poteto/status/2120967515224609057" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-13 02:28</time> <a href="https://x.com/bot/status/2120946968403095906" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a></li><li><time>2026-11-12 05:07</time> <a href="https://x.com/roshan_s/status/2120624499716673617" target="_blank" rel="noopener noreferrer">Roshan Sadanani @roshan_s</a> — “Agents as colleagues” 是 Grok Bot 的核心设计命题</li><li><time>2026-11-12 02:22</time> <a href="https://x.com/bot/status/2120582957782200586" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Grok Bot 1.0：分享、在 Slack/Teams 协作、请进会议</li><li><time>2026-11-11 08:32</time> <a href="https://x.com/poteto/status/2120313779691168082" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-11 06:16</time> <a href="https://x.com/bot/status/2120279511707386263" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a></li><li><time>2026-11-09 09:45</time> <a href="https://x.com/poteto/status/2119607350453776677" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — these deterministic checks actually help you save on tokens in the long run… it&#x27;s a one time token cost to create the skill</li><li><time>2026-11-08 14:18</time> <a href="https://x.com/poteto/status/2119313621188849806" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — 告诉它 “i lack the vocabulary…”，配合 /sharpen 与 /in-your-own-words</li><li><time>2026-11-07 11:12</time> <a href="https://x.com/poteto/status/2118904450106654888" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — we do make use of some automations (eg grok bots in slack that do scheduled or triggered tasks)</li><li><time>2026-11-07 07:29</time> <a href="https://x.com/poteto/status/2118848201323368645" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-05 02:13</time> <a href="https://x.com/bot/status/2118043939592942052" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Grok Bot can now make phone calls.</li><li><time>2026-11-04 05:50</time> <a href="https://x.com/bot/status/2117736249444507834" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 购物：找优惠、比较商品、跟踪订单</li><li><time>2026-11-03 05:19</time> <a href="https://x.com/poteto/status/2117366076342460440" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-03 04:14</time> <a href="https://x.com/bot/status/2117349540168876334" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 被她引用、请 @bot 带读的官方 Data Bot 帖</li><li><time>2026-11-01 01:18</time> <a href="https://x.com/poteto/status/2116580481236115933" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-11-01 01:01</time> <a href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a> — ask @bot to read this post and help you improve your team</li><li><time>2026-10-28 01:26</time> <a href="https://x.com/poteto/status/2115133011352240581" target="_blank" rel="noopener noreferrer">Lauren Tan @poteto</a></li><li><time>2026-10-28 01:17</time> <a href="https://x.com/bot/status/2115130760009273501" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 销售共享机器人：通话后更新 CRM、准备报价、审非标条款并送审</li><li><time>2026-10-24 03:43</time> <a href="https://x.com/bot/status/2113717946019397910" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Grok Bot can now save your logins, cards, and contact information.</li><li><time>2026-10-23 06:14</time> <a href="https://x.com/bot/status/2113393684209176718" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — iOS 与 Android 上的日历、提醒、通讯录等</li><li><time>2026-10-23 02:13</time> <a href="https://x.com/bot/status/2113332983226831339" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Approve the logins you want to share, and your Bot signs in for you.</li><li><time>2026-10-22 21:16</time> <a href="https://x.com/benln/status/2113258261977928050" target="_blank" rel="noopener noreferrer">Ben Lang @benln</a> — 更新说明里提到 Aliases for your Bot email</li><li><time>2026-10-22 06:53</time> <a href="https://x.com/roshan_s/status/2113041001552195983" target="_blank" rel="noopener noreferrer">Roshan Sadanani @roshan_s</a> — 日常看板、财务指标、PRD、调研报告等都可以做在 Bot 里</li><li><time>2026-10-22 03:42</time> <a href="https://x.com/bot/status/2112992872857252082" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a></li><li><time>2026-10-21 04:42</time> <a href="https://x.com/bot/status/2112645531076096330" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a></li><li><time>2026-10-20 02:40</time> <a href="https://x.com/bot/status/2112252507762368684" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 设为 iPhone 动作按钮，按下即可与 Bot 通话</li><li><time>2026-10-10 01:25</time> <a href="https://x.com/bot/status/2108609764766908772" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Grok Bot now has its own email.</li><li><time>2026-10-09 00:11</time> <a href="https://x.com/bot/status/2108228871938359347" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Shopify：查订单、库存、维护商品页</li><li><time>2026-10-08 06:12</time> <a href="https://x.com/roshan_s/status/2107957257652895819" target="_blank" rel="noopener noreferrer">Roshan Sadanani @roshan_s</a> — just tell your grok bot to search or use X and it will do it</li><li><time>2026-10-08 05:48</time> <a href="https://x.com/roshan_s/status/2107951153292140987" target="_blank" rel="noopener noreferrer">Roshan Sadanani @roshan_s</a> — batteries-included support for X, no API key or connector required</li><li><time>2026-10-08 05:40</time> <a href="https://x.com/bot/status/2107949161878606089" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a></li><li><time>2026-09-29 03:56</time> <a href="https://x.com/bot/status/2104661562715967548" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Introducing Team Bots</li><li><time>2026-09-27 03:54</time> <a href="https://x.com/bot/status/2103936247995752705" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Finance：连接银行、卡片和投资账户</li><li><time>2026-09-23 02:11</time> <a href="https://x.com/bot/status/2102460785649959362" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — We rebuilt customer support around Grok Bot to scale our operations without adding headcount.</li><li><time>2026-09-17 05:26</time> <a href="https://x.com/bot/status/2100335532597502311" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — approve each fill, and the secrets stay in your password manager</li><li><time>2026-09-15 23:57</time> <a href="https://x.com/bot/status/2099890276315848743" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — Matt、Lauren、Roshan 用三天时间从零做一家公司，Day 1</li><li><time>2026-09-11 07:29</time> <a href="https://x.com/roshan_s/status/2098192282768040152" target="_blank" rel="noopener noreferrer">Roshan Sadanani @roshan_s</a> — 销售模板把 routines、skills、connectors 打成一套</li><li><time>2026-09-11 06:54</time> <a href="https://x.com/bot/status/2098183353665261979" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 销售向：Salesforce、HubSpot、Gong、Clay、Granola 等</li><li><time>2026-09-10 02:52</time> <a href="https://x.com/bot/status/2097759948189106686" target="_blank" rel="noopener noreferrer">Grok Bot @bot</a> — 发送前的内联草稿批准</li><li><time>2026-09-03 00:58</time> <a href="https://x.com/roshan_s/status/2095194553481642420" target="_blank" rel="noopener noreferrer">Roshan Sadanani @roshan_s</a> — Grok Bot: Product Best Practices 直播</li><li><time>2026-08-26 00:21</time> <a href="https://x.com/mattyp/status/2092286281266962681" target="_blank" rel="noopener noreferrer">Matt Palmer @mattyp</a></li><li><time>2026-08-12 04:18</time> <a href="https://x.com/roshan_s/status/2087272357845217318" target="_blank" rel="noopener noreferrer">Roshan Sadanani @roshan_s</a> — 早期补充：也可以给机器人自己的 Slack 登录</li>
+      </ul>
+    </section>
+
+    <section id="docs">
+      <h2>官方文档</h2>
+      <p>正文仍以 X 上的公开实践为依据。下列文档可作对照，打开时需要网络。</p>
+      <ul class="doc-list">
+        <li><a href="https://x.ai/bot/guides/grok-bot-101" target="_blank" rel="noopener noreferrer">Grok Bot 101</a> — 入门指南</li><li><a href="https://docs.x.ai/grok-bot/skills-routines-and-automations" target="_blank" rel="noopener noreferrer">Skills, routines and automations</a> — 技能、例行任务与自动化</li><li><a href="https://docs.x.ai/grok-bot/approvals-security-and-privacy" target="_blank" rel="noopener noreferrer">Approvals, security and privacy</a> — 审批、安全与隐私</li><li><a href="https://grok.com/guides/bot" target="_blank" rel="noopener noreferrer">Grok Bot Guides</a> — Ben Lang 提示里给出的指南入口</li><li><a href="https://x.ai/changelog/bot" target="_blank" rel="noopener noreferrer">Grok Bot changelog</a> — 产品更新日志（含 2026-11-13 前后的 X 草稿卡片等）</li><li><a href="https://grok.com/product/bot" target="_blank" rel="noopener noreferrer">产品页</a> — 官方产品说明</li>
+      </ul>
+    </section>
+
+    <section id="scope">
+      <h2>收录范围与缺口</h2>
+      <ul class="scope-list">
+        <li>未收录 <span class="handle">@GrokBot</span> / grokbot：那是无关的非官方账号。官方产品账号是 <span class="handle">@bot</span>。</li>
+        <li>未把 <span class="handle">@grok</span>（聊天机器人账号）的回复当作官方玩法，除非团队账号说过同样的话。</li>
+        <li>查过但排除：Eno Reyes（<span class="handle">@EnoReyes</span>）出现在 Lauren 的一条回复串里，其简介为 Factory 的 CTO，不是 SpaceXSI / Grok Bot 员工。</li>
+        <li>未收录社区教程、模板目录或「轻松致富」类帖，即使它们讨论 Grok Bot。例如他人采访 Matt 的第三方视频，本手册改引 Matt 自己的入门与更新视频。</li>
+        <li>官方 <span class="handle">@bot</span> 大量自动回复（「已发给你的 Grok Bot」之类）不是玩法，已排除。</li>
+        <li>Elon 的许多引用转发（「Grok Bot 越来越好」「去雇 Grok Bot」）没有新增用法，未单列。</li>
+        <li>官方账号几乎不以中文撰写实践长帖；中文检索主要落到 @bot 对用户的自动回复，故手册解说用中文，引文保持原文。</li>
+        <li>若干重要材料是视频或直播（Matt 的 Getting Started 与更新解说、Roshan 的 Product Best Practices、Lauren 的 AIE 演讲、三日创业直播）。本手册只收录帖子里写下的章节和说明，不转写影像中未形成文字的内容。</li>
+        <li>Matt 的时间线近期以短回复为主，其 2026 年 8–10 月的全部教学帖可能仍有遗漏；Lauren 与官方 @bot 的公告覆盖到 2026-12-05。</li>
+      </ul>
+    </section>
+
+    <footer class="site">
+      <p>本地文件，无需网络即可阅读正文。原帖链接在有网络时于新标签页打开。本手册是对公开帖的编辑整理，不是 xAI 或 SpaceXSI 的官方出版物。</p>
+    </footer>
+  </main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var q = document.getElementById("q");
+  var empty = document.getElementById("empty");
+  var countEl = document.getElementById("result-count");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.cat"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-theme-set]"));
+  var total = cards.length;
+
+  function currentAuthor() {
+    var on = document.querySelector('.chip[aria-pressed="true"]');
+    return on ? on.getAttribute("data-author") : "all";
+  }
+
+  function apply() {
+    var query = (q.value || "").trim().toLowerCase();
+    var author = currentAuthor();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var hay = card.getAttribute("data-haystack") || "";
+      var authors = card.getAttribute("data-authors") || card.getAttribute("data-author") || "";
+      var okQ = !query || hay.indexOf(query) !== -1;
+      var okA = author === "all" || authors.split(/\s+/).indexOf(author) !== -1;
+      var show = okQ && okA;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    sections.forEach(function (sec) {
+      var any = false;
+      sec.querySelectorAll(".card").forEach(function (c) {
+        if (!c.hidden) any = true;
+      });
+      sec.hidden = !any;
+    });
+    empty.hidden = shown !== 0;
+    if (!query && author === "all") {
+      countEl.textContent = "共 " + total + " 则实践。";
+    } else {
+      countEl.textContent = "显示 " + shown + " / " + total + " 则。";
+    }
+  }
+
+  q.addEventListener("input", apply);
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      apply();
+    });
+  });
+
+  function setTheme(mode) {
+    if (mode === "light" || mode === "dark") {
+      root.setAttribute("data-theme", mode);
+      try { localStorage.setItem("gb-playbook-theme", mode); } catch (e) {}
+    } else {
+      root.removeAttribute("data-theme");
+      try { localStorage.removeItem("gb-playbook-theme"); } catch (e) {}
+      mode = "system";
+    }
+    themeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === mode ? "true" : "false");
+    });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("gb-playbook-theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") setTheme(saved);
+  else setTheme("system");
+  themeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-set")); });
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
