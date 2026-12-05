@@ -3,67 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Grok Bot 官方玩法手册</title>
 <meta name="description" content="根据官方账号与 xAI / SpaceXSI 团队成员在 X 上公开分享的实践，整理成可本地浏览的分类手册。">
 <style>
 :root {
-  --bg: #f3eee4;
-  --bg-raised: #faf6ee;
-  --ink: #1c1914;
-  --muted: #5e564b;
-  --faint: #8a8173;
-  --rule: #d6cdb8;
-  --rule-strong: #b9ae96;
-  --accent: #7a2f24;
-  --accent-soft: #f0e0d6;
-  --forest: #2c4a3c;
-  --forest-soft: #dce6df;
-  --lead: #5c4a2e;
-  --lead-soft: #ebe3d2;
-  --quote: #efe8da;
-  --shadow: 0 1px 0 rgba(28,25,20,.04), 0 12px 32px -18px rgba(28,25,20,.18);
+  --bg: #ffffff;
+  --bg-raised: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #595959;
+  --faint: #737373;
+  --rule: #e6e6e6;
+  --rule-strong: #d4d4d4;
+  --accent: #1a56c4;
+  --accent-soft: #f3f4f6;
+  --forest: #1a1a1a;
+  --forest-soft: #f3f4f6;
+  --lead: #1a1a1a;
+  --lead-soft: #f3f4f6;
+  --quote: #f7f7f7;
+  --shadow: 0 1px 2px rgba(0,0,0,.04);
   --sidebar: 15.5rem;
   --measure: 42rem;
   --sans: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, "Courier New", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161410;
-    --bg-raised: #1e1b16;
-    --ink: #f0e8db;
-    --muted: #b3aa9b;
-    --faint: #8d8476;
-    --rule: #3a342a;
-    --rule-strong: #5a5244;
-    --accent: #d9a39a;
-    --accent-soft: #3a2420;
-    --forest: #a8c4b4;
-    --forest-soft: #1e2a24;
-    --lead: #d2c09a;
-    --lead-soft: #2a251c;
-    --quote: #231f19;
-    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 16px 36px -16px rgba(0,0,0,.55);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #161410;
-  --bg-raised: #1e1b16;
-  --ink: #f0e8db;
-  --muted: #b3aa9b;
-  --faint: #8d8476;
-  --rule: #3a342a;
-  --rule-strong: #5a5244;
-  --accent: #d9a39a;
-  --accent-soft: #3a2420;
-  --forest: #a8c4b4;
-  --forest-soft: #1e2a24;
-  --lead: #d2c09a;
-  --lead-soft: #2a251c;
-  --quote: #231f19;
-  --shadow: 0 1px 0 rgba(0,0,0,.3), 0 16px 36px -16px rgba(0,0,0,.55);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -75,17 +39,6 @@ body {
   font-size: 1.02rem;
   line-height: 1.7;
   text-rendering: optimizeLegibility;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    linear-gradient(180deg, rgba(122,47,36,.04), transparent 14rem),
-    repeating-linear-gradient(-12deg, transparent, transparent 11px, rgba(28,25,20,.015) 12px);
-  opacity: .9;
 }
 a { color: var(--accent); text-underline-offset: .15em; }
 a:hover { color: var(--ink); }
@@ -160,27 +113,6 @@ a:hover { color: var(--ink); }
 .sidenav nav a:focus {
   border-left-color: var(--accent);
   background: var(--accent-soft);
-}
-.theme-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-  margin-top: 1.3rem;
-}
-.theme-row button {
-  font: inherit;
-  font-size: .72rem;
-  padding: .2rem .5rem;
-  border: 1px solid var(--rule-strong);
-  background: var(--bg-raised);
-  color: var(--ink);
-  border-radius: 999px;
-  cursor: pointer;
-}
-.theme-row button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
 }
 main { padding: 1.6rem 0 0; max-width: 52rem; }
 .hero h1 {
@@ -424,7 +356,6 @@ footer.site {
     font-size: .8rem;
   }
   .sidenav p.tiny { display: none; }
-  .theme-row { margin-top: .5rem; }
   .controls { top: 0; }
   html { scroll-padding-top: 7.5rem; }
 }
@@ -432,7 +363,7 @@ footer.site {
   html { scroll-behavior: auto; }
 }
 @media print {
-  .sidenav, .controls, .theme-row, .skip { display: none !important; }
+  .sidenav, .controls, .skip { display: none !important; }
   .layout { display: block; max-width: none; }
   .card { break-inside: avoid; box-shadow: none; }
   a { color: inherit; }
@@ -460,11 +391,6 @@ footer.site {
 <a href="#people">人物与来源</a>
 <a href="#docs">官方文档</a>
     </nav>
-    <div class="theme-row" role="group" aria-label="外观">
-      <button type="button" data-theme-set="system" aria-pressed="true">跟随系统</button>
-      <button type="button" data-theme-set="light" aria-pressed="false">浅色</button>
-      <button type="button" data-theme-set="dark" aria-pressed="false">深色</button>
-    </div>
   </aside>
   <main id="content">
     <header class="hero">
@@ -1632,7 +1558,6 @@ Neon is looking particularly promising, but Opus is also excellent in most cases
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("section.cat"));
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var themeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-theme-set]"));
   var total = cards.length;
 
   function currentAuthor() {
@@ -1676,26 +1601,8 @@ Neon is looking particularly promising, but Opus is also excellent in most cases
     });
   });
 
-  function setTheme(mode) {
-    if (mode === "light" || mode === "dark") {
-      root.setAttribute("data-theme", mode);
-      try { localStorage.setItem("gb-playbook-theme", mode); } catch (e) {}
-    } else {
-      root.removeAttribute("data-theme");
-      try { localStorage.removeItem("gb-playbook-theme"); } catch (e) {}
-      mode = "system";
-    }
-    themeBtns.forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === mode ? "true" : "false");
-    });
-  }
-  var saved = null;
-  try { saved = localStorage.getItem("gb-playbook-theme"); } catch (e) {}
-  if (saved === "light" || saved === "dark") setTheme(saved);
-  else setTheme("system");
-  themeBtns.forEach(function (b) {
-    b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-set")); });
-  });
+  try { localStorage.removeItem("gb-playbook-theme"); } catch (e) {}
+  root.removeAttribute("data-theme");
 
   apply();
 })();
